@@ -600,20 +600,20 @@ details p { color: var(--muted); }
 .gift-img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
 
 /* Página de presentes: mais clara que o resto do site; o escuro fica para os botões, o texto e a área VIP */
-body[data-view="presentes"], body[data-view="trajes"], body[data-view="confirmar"] {
+body[data-view="presentes"], body[data-view="trajes"], body[data-view="confirmar"], body[data-view="evento"] {
   margin: 0; /* a faixa da área VIP vai até as bordas; as outras páginas ficam como estavam */
   --paper: #FBF8F2; --surface: #FFFFFF; --line: #EAE0CF; --tint: #F4EEE3;
   --card: #F5EFE5; --card-in: #ECE3D4;
   --vip-bg: #3A2A1E; --vip-ink: #FBF8F2; --vip-accent: #D9B77E; --vip-soft: #C9B79F;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) body[data-view="presentes"], :root:not([data-theme="light"]) body[data-view="trajes"], :root:not([data-theme="light"]) body[data-view="confirmar"] {
+  :root:not([data-theme="light"]) body[data-view="presentes"], :root:not([data-theme="light"]) body[data-view="trajes"], :root:not([data-theme="light"]) body[data-view="confirmar"], :root:not([data-theme="light"]) body[data-view="evento"] {
     --paper: #1E1811; --surface: #2A2219; --line: #43372A; --tint: #251E16;
     --card: #261F17; --card-in: #312719;
     --vip-bg: #EDE3D3; --vip-ink: #2A1F16; --vip-accent: #8A5530; --vip-soft: #6F5D49;
   }
 }
-:root[data-theme="dark"] body[data-view="presentes"], :root[data-theme="dark"] body[data-view="trajes"], :root[data-theme="dark"] body[data-view="confirmar"] {
+:root[data-theme="dark"] body[data-view="presentes"], :root[data-theme="dark"] body[data-view="trajes"], :root[data-theme="dark"] body[data-view="confirmar"], :root[data-theme="dark"] body[data-view="evento"] {
   --paper: #1E1811; --surface: #2A2219; --line: #43372A; --tint: #251E16;
   --card: #261F17; --card-in: #312719;
   --vip-bg: #EDE3D3; --vip-ink: #2A1F16; --vip-accent: #8A5530; --vip-soft: #6F5D49;
@@ -676,6 +676,34 @@ body[data-view="presentes"], body[data-view="trajes"], body[data-view="confirmar
 .vip-btn { border-color: var(--vip-accent); background: var(--vip-accent); color: var(--vip-bg); }
 .vip-btn:hover { background: transparent; color: var(--vip-accent); }
 
+/* O evento: horário, local, traje, hospedagem e dúvidas */
+.ev-date { margin: 0.9rem 0 0; font-size: clamp(1.3rem, 5vw, 1.55rem); font-weight: 500; line-height: 1.3; }
+.ev-sub { margin: 0.4rem 0 0; color: var(--muted); }
+.ev-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; margin-top: 1.4rem; }
+.ev-card { display: grid; gap: 0.15rem; align-content: start; padding: 1rem; background: var(--card); border-radius: 0.9rem; }
+.ev-card svg { width: 1.2rem; height: auto; color: var(--pen); margin-bottom: 0.4rem; }
+.ev-big { font-size: clamp(1.1rem, 4.4vw, 1.35rem); font-weight: 500; line-height: 1.25; }
+.ev-small { font-size: 0.85rem; color: var(--muted); line-height: 1.4; }
+.ev-h { margin: 2.4rem 0 0; font-family: var(--display); font-weight: 400; font-size: clamp(1.5rem, 5.6vw, 1.9rem); line-height: 1.15; }
+.ev-p { margin: 0.6rem 0 0; }
+.ev-addr { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0.6rem 0 1.1rem; color: var(--muted); font-size: 0.95rem; }
+.ev-addr svg { width: 1.05rem; height: auto; flex: none; margin-top: 0.2rem; color: var(--pen); }
+.btn span[aria-hidden] { font-size: 1.1em; }
+.ev-link { display: inline-block; margin-top: 0.6rem; }
+.ev-rsvp { margin-top: 2.6rem; padding: 1.3rem 1.2rem; background: var(--card); border-radius: 0.9rem; }
+.ev-btn { display: flex; width: 100%; box-sizing: border-box; margin-top: 1.1rem; }
+.ev-faq h2 { margin-bottom: 0.6rem; }
+.rsvp-due { margin: 0; color: var(--muted); }
+.rsvp-more { margin: 1.4rem 0 0; text-align: center; color: var(--muted); font-size: 0.95rem; line-height: 1.9; }
+.explore { margin-top: 2.4rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
+.explore-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; margin-top: 0.8rem; }
+.explore-card { position: relative; display: grid; gap: 0.1rem; padding: 1rem; border: 1px solid var(--line); border-radius: 0.9rem; color: var(--ink); text-decoration: none; }
+.explore-card:hover { border-color: var(--ink); }
+.explore-card svg { width: 1.3rem; height: auto; color: var(--pen); margin-bottom: 0.7rem; }
+.ex-t { font-weight: 500; }
+.ex-d { font-size: 0.85rem; color: var(--muted); line-height: 1.4; }
+.ex-arrow { position: absolute; right: 1rem; bottom: 1rem; color: var(--muted); }
+
 /* O que vestir: as referências em carrossel, sem legenda */
 .looks-page { padding-block: 3.5rem 5rem; }
 .looks-page .official.lead { margin-top: 1rem; }
@@ -734,6 +762,7 @@ body[data-view="presentes"], body[data-view="trajes"], body[data-view="confirmar
     <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Abrir o menu"><svg viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 2h20M2 9h20M2 16h20"/></svg></button>
     <nav class="nav" id="nav" aria-label="Atalhos">
       <a href="#inicio" data-view="historia">A história</a>
+      <a href="#evento" data-view="evento">O evento</a>
       <a href="#confirmar" data-view="confirmar">Confirmar presença</a>
       <a href="#trajes" data-view="trajes">O que vestir</a>
       <a href="#presentes" data-view="presentes">Presentes</a>
@@ -987,49 +1016,44 @@ body[data-view="presentes"], body[data-view="trajes"], body[data-view="confirmar
   </footer>
 </div>
 
-<!-- Página 2: confirmar presença -->
-<div class="view" id="v-confirmar" data-name="confirmar" hidden>
-  <section class="page" id="confirmar">
+<!-- Página 2: o evento, tudo o que é prático -->
+<div class="view" id="v-evento" data-name="evento" hidden>
+  <section class="page" id="evento">
     <div class="wrap">
-      <span class="label">Sábado, 23 de janeiro de 2027 · 15h às 21h</span>
-      <h1 class="page-title">Confirmar presença</h1>
-      <div class="rsvp-card" id="rsvp">
-        <p style="margin:0">Digite seu nome (ou como a gente te chama) para encontrar o seu convite. Confirme até <span class="todo" data-cfg="prazo">[data limite]</span>.</p>
-        <form class="rsvp-search" id="rsvpForm" autocomplete="off">
-          <label class="label" for="rsvpName" style="flex-basis:100%">Seu nome</label>
-          <input class="field" id="rsvpName" name="nome" type="text" placeholder="Ex.: Eduardo" enterkeyhint="search">
-          <button class="btn primary" type="submit">Buscar convite</button>
-        </form>
-        <div class="rsvp-out" id="rsvpOut" aria-live="polite"></div>
+      <span class="label">Helena &amp; Italo · 23.01.2027</span>
+      <h1 class="page-title">O evento</h1>
+      <p class="ev-date">Sábado, 23 de janeiro de 2027</p>
+      <p class="ev-sub">Uma tarde para comemorar com quem faz parte da nossa história.</p>
+      <div class="ev-cards">
+        <div class="ev-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="ideas-t">Horário</span><span class="ev-big">A partir das 15h</span><span class="ev-small">A festa não tem hora para acabar.</span></div>
+        <div class="ev-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span class="ideas-t">Local</span><span class="ev-big">Sabará, MG</span><span class="ev-small">Na casa dos pais da noiva</span></div>
       </div>
 
-      <div class="part">
-        <h3>Onde</h3>
-        <div class="facts" style="margin-top:0">
-          <span>Rua João Batista Campanha, 46</span>
-          <span class="muted">Terra Santa, Sabará, MG</span>
-        </div>
-        <button class="btn wide" type="button" id="routeBtn">Como chegar</button>
+      <h2 class="ev-h">Onde vamos comemorar?</h2>
+      <p class="ev-p">Na casa dos pais da noiva, no bairro Terra Santa, em Sabará.</p>
+      <p class="ev-addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Rua João Batista Campanha, 46 · Terra Santa · Sabará, MG</span></p>
+      <button class="btn" type="button" id="routeBtn">Como chegar <span aria-hidden="true">↗</span></button>
+
+      <h2 class="ev-h">Traje</h2>
+      <p class="ev-p">Leve, colorido e sem dress code complicado.</p>
+      <a class="text-link ev-link" href="#trajes" data-view="trajes">Ver sugestões de looks</a>
+
+      <div class="ev-rsvp">
+        <h2 class="ev-h" style="margin-top:0">Você vem?</h2>
+        <p class="ev-p">Queremos saber quem vai estar com a gente nesse dia. Confirme sua presença até <span data-cfg="prazo">[data limite]</span>.</p>
+        <a class="btn primary ev-btn" href="#confirmar" data-view="confirmar">Confirmar presença <span aria-hidden="true">→</span></a>
       </div>
 
-      <div class="part">
-        <h3>Traje</h3>
-        <p>Esporte fino e colorido. Venha com a roupa mais colorida que tiver, em cores fortes, como um campo de flores. Terno não é necessário.</p>
-        <div class="flowers" aria-hidden="true"><span class="fl f1"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--paper)"/></svg></span><span class="fl f2"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--paper)"/></svg></span><span class="fl f3"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--paper)"/></svg></span><span class="fl f4"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--paper)"/></svg></span><span class="fl f5"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--paper)"/></svg></span><span class="fl f6"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--paper)"/></svg></span><span class="fl f7"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--paper)"/></svg></span></div>
-        <a class="btn wide" href="#trajes" data-view="trajes">Ver sugestões de looks</a>
+      <h2 class="ev-h">Onde ficar</h2>
+      <p class="ev-p">Uma sugestão de hospedagem perto da comemoração.</p>
+      <div class="info-card">
+        <span class="label">Hospedagem sugerida</span>
+        <span class="info-title">Em breve</span>
+        <span class="muted">A gente vai colocar aqui uma sugestão de onde ficar perto da festa.</span>
       </div>
 
-      <div class="part">
-        <h3>Onde ficar</h3>
-        <div class="info-card">
-          <span class="label">Dica de hospedagem</span>
-          <span class="info-title">Em breve</span>
-          <span class="muted">A gente vai colocar aqui uma sugestão de onde ficar perto da festa.</span>
-        </div>
-      </div>
-
-      <div class="part">
-        <h3>Dúvidas que talvez você tenha</h3>
+      <div class="part ev-faq">
+        <h2 class="ev-h">Dúvidas que talvez você tenha</h2>
         <details><summary>Até quando posso confirmar presença?</summary><p>Até <span data-cfg="prazo">[data limite]</span>. Depois disso, vamos entender que você não poderá vir.</p></details>
         <details><summary>Vai ter cerimônia?</summary><p>Não! A gente se casa na quarta-feira, dia 20 de janeiro. No sábado, dia 23, é só comemoração.</p></details>
         <details><summary>Posso levar um acompanhante?</summary><p>Se o nome dele estiver no convite, sim. Se não estiver, temos uma situação.</p></details>
@@ -1040,15 +1064,43 @@ body[data-view="presentes"], body[data-view="trajes"], body[data-view="confirmar
       </div>
 
       <div class="part">
-        <h3>Dúvidas</h3>
+        <h2 class="ev-h">Outra dúvida?</h2>
         <a class="btn wide" id="waBtn" href="#" target="_blank" rel="noopener">Falar com a Helena no WhatsApp</a>
       </div>
     </div>
   </section>
 </div>
 
-<!-- Página 3: presentes -->
-<!-- Página 3: o que vestir -->
+<!-- Página 3: confirmar presença, curta -->
+<div class="view" id="v-confirmar" data-name="confirmar" hidden>
+  <section class="page" id="confirmar">
+    <div class="wrap">
+      <span class="label">23 de janeiro de 2027 · Sabará, MG</span>
+      <h1 class="page-title">Confirmar presença</h1>
+      <p class="ev-sub">Digite seu nome (ou como a gente te chama) para encontrar o seu convite.</p>
+      <div class="rsvp-card" id="rsvp">
+        <p class="rsvp-due">Confirme até <span class="todo" data-cfg="prazo">[data limite]</span>.</p>
+        <form class="rsvp-search" id="rsvpForm" autocomplete="off">
+          <label class="label" for="rsvpName" style="flex-basis:100%">Seu nome</label>
+          <input class="field" id="rsvpName" name="nome" type="text" placeholder="Ex.: Eduardo" enterkeyhint="search">
+          <button class="btn primary" type="submit">Buscar convite</button>
+        </form>
+        <div class="rsvp-out" id="rsvpOut" aria-live="polite"></div>
+      </div>
+      <p class="rsvp-more">Quer conferir endereço, horário e outras informações?<br><a class="text-link" href="#evento" data-view="evento">Ver detalhes do evento</a></p>
+
+      <div class="explore">
+        <span class="ideas-t">Continue explorando</span>
+        <div class="explore-grid">
+          <a class="explore-card" href="#trajes" data-view="trajes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5 4 6l1.5 4.5L7.5 10v10.5h9V10l2 .5L20 6l-5-2.5a3 3 0 0 1-6 0z"/></svg><span class="ex-t">O que vestir?</span><span class="ex-d">Inspirações de looks</span><span class="ex-arrow" aria-hidden="true">↗</span></a>
+          <a class="explore-card" href="#presentes" data-view="presentes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8C10.5 4.5 7 4.5 7 6.5S10 8 12 8zm0 0c1.5-3.5 5-3.5 5-1.5S14 8 12 8z"/></svg><span class="ex-t">Presentes</span><span class="ex-d">Se quiser nos presentear</span><span class="ex-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Página 4: o que vestir -->
 <div class="view" id="v-trajes" data-name="trajes" hidden>
   <section class="looks-page" id="trajes">
     <div class="wrap">
@@ -1744,7 +1796,7 @@ window.SITE_CONFIG = {
   const views = [...document.querySelectorAll(".view")];
   const showView = (name) => {
     views.forEach((v) => { v.hidden = v.dataset.name !== name; });
-    document.body.dataset.view = name; // presentes e o que vestir têm a paleta mais clara
+    document.body.dataset.view = name; // só a história fica no pergaminho; as outras páginas têm a paleta mais clara
     if (name === "presentes") setTimeout(() => openModal("presentes"), 250); // toda vez que entra
     document.querySelectorAll(".nav a").forEach((a) => {
       if (a.dataset.view === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
@@ -1769,6 +1821,7 @@ window.SITE_CONFIG = {
   if (h === "confirmar" || h === "rsvp") showView("confirmar");
   else if (h === "presentes") showView("presentes");
   else if (h === "trajes") showView("trajes");
+  else if (h === "evento") showView("evento");
   else if (h && /^[\w.~-]+$/.test(h) && document.getElementById(h)) {
     requestAnimationFrame(() => document.getElementById(h).scrollIntoView());
   }

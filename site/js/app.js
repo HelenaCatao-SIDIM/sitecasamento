@@ -511,7 +511,7 @@
   const views = [...document.querySelectorAll(".view")];
   const showView = (name) => {
     views.forEach((v) => { v.hidden = v.dataset.name !== name; });
-    document.body.dataset.view = name; // presentes e o que vestir têm a paleta mais clara
+    document.body.dataset.view = name; // só a história fica no pergaminho; as outras páginas têm a paleta mais clara
     if (name === "presentes") setTimeout(() => openModal("presentes"), 250); // toda vez que entra
     document.querySelectorAll(".nav a").forEach((a) => {
       if (a.dataset.view === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
@@ -536,6 +536,7 @@
   if (h === "confirmar" || h === "rsvp") showView("confirmar");
   else if (h === "presentes") showView("presentes");
   else if (h === "trajes") showView("trajes");
+  else if (h === "evento") showView("evento");
   else if (h && /^[\w.~-]+$/.test(h) && document.getElementById(h)) {
     requestAnimationFrame(() => document.getElementById(h).scrollIntoView());
   }

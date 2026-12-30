@@ -594,20 +594,20 @@ details p { color: var(--muted); }
 .gift-img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
 
 /* Página de presentes: mais clara que o resto do site; o escuro fica para os botões, o texto e a área VIP */
-body[data-view="presentes"], body[data-view="trajes"], body[data-view="confirmar"] {
+body[data-view="presentes"], body[data-view="trajes"], body[data-view="confirmar"], body[data-view="evento"] {
   margin: 0; /* a faixa da área VIP vai até as bordas; as outras páginas ficam como estavam */
   --paper: #FBF8F2; --surface: #FFFFFF; --line: #EAE0CF; --tint: #F4EEE3;
   --card: #F5EFE5; --card-in: #ECE3D4;
   --vip-bg: #3A2A1E; --vip-ink: #FBF8F2; --vip-accent: #D9B77E; --vip-soft: #C9B79F;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) body[data-view="presentes"], :root:not([data-theme="light"]) body[data-view="trajes"], :root:not([data-theme="light"]) body[data-view="confirmar"] {
+  :root:not([data-theme="light"]) body[data-view="presentes"], :root:not([data-theme="light"]) body[data-view="trajes"], :root:not([data-theme="light"]) body[data-view="confirmar"], :root:not([data-theme="light"]) body[data-view="evento"] {
     --paper: #1E1811; --surface: #2A2219; --line: #43372A; --tint: #251E16;
     --card: #261F17; --card-in: #312719;
     --vip-bg: #EDE3D3; --vip-ink: #2A1F16; --vip-accent: #8A5530; --vip-soft: #6F5D49;
   }
 }
-:root[data-theme="dark"] body[data-view="presentes"], :root[data-theme="dark"] body[data-view="trajes"], :root[data-theme="dark"] body[data-view="confirmar"] {
+:root[data-theme="dark"] body[data-view="presentes"], :root[data-theme="dark"] body[data-view="trajes"], :root[data-theme="dark"] body[data-view="confirmar"], :root[data-theme="dark"] body[data-view="evento"] {
   --paper: #1E1811; --surface: #2A2219; --line: #43372A; --tint: #251E16;
   --card: #261F17; --card-in: #312719;
   --vip-bg: #EDE3D3; --vip-ink: #2A1F16; --vip-accent: #8A5530; --vip-soft: #6F5D49;
@@ -669,6 +669,34 @@ body[data-view="presentes"], body[data-view="trajes"], body[data-view="confirmar
 .vip-fine { margin: 1.6rem 0 0; font-size: 0.78rem; line-height: 1.5; color: var(--vip-soft); }
 .vip-btn { border-color: var(--vip-accent); background: var(--vip-accent); color: var(--vip-bg); }
 .vip-btn:hover { background: transparent; color: var(--vip-accent); }
+
+/* O evento: horário, local, traje, hospedagem e dúvidas */
+.ev-date { margin: 0.9rem 0 0; font-size: clamp(1.3rem, 5vw, 1.55rem); font-weight: 500; line-height: 1.3; }
+.ev-sub { margin: 0.4rem 0 0; color: var(--muted); }
+.ev-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; margin-top: 1.4rem; }
+.ev-card { display: grid; gap: 0.15rem; align-content: start; padding: 1rem; background: var(--card); border-radius: 0.9rem; }
+.ev-card svg { width: 1.2rem; height: auto; color: var(--pen); margin-bottom: 0.4rem; }
+.ev-big { font-size: clamp(1.1rem, 4.4vw, 1.35rem); font-weight: 500; line-height: 1.25; }
+.ev-small { font-size: 0.85rem; color: var(--muted); line-height: 1.4; }
+.ev-h { margin: 2.4rem 0 0; font-family: var(--display); font-weight: 400; font-size: clamp(1.5rem, 5.6vw, 1.9rem); line-height: 1.15; }
+.ev-p { margin: 0.6rem 0 0; }
+.ev-addr { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0.6rem 0 1.1rem; color: var(--muted); font-size: 0.95rem; }
+.ev-addr svg { width: 1.05rem; height: auto; flex: none; margin-top: 0.2rem; color: var(--pen); }
+.btn span[aria-hidden] { font-size: 1.1em; }
+.ev-link { display: inline-block; margin-top: 0.6rem; }
+.ev-rsvp { margin-top: 2.6rem; padding: 1.3rem 1.2rem; background: var(--card); border-radius: 0.9rem; }
+.ev-btn { display: flex; width: 100%; box-sizing: border-box; margin-top: 1.1rem; }
+.ev-faq h2 { margin-bottom: 0.6rem; }
+.rsvp-due { margin: 0; color: var(--muted); }
+.rsvp-more { margin: 1.4rem 0 0; text-align: center; color: var(--muted); font-size: 0.95rem; line-height: 1.9; }
+.explore { margin-top: 2.4rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
+.explore-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; margin-top: 0.8rem; }
+.explore-card { position: relative; display: grid; gap: 0.1rem; padding: 1rem; border: 1px solid var(--line); border-radius: 0.9rem; color: var(--ink); text-decoration: none; }
+.explore-card:hover { border-color: var(--ink); }
+.explore-card svg { width: 1.3rem; height: auto; color: var(--pen); margin-bottom: 0.7rem; }
+.ex-t { font-weight: 500; }
+.ex-d { font-size: 0.85rem; color: var(--muted); line-height: 1.4; }
+.ex-arrow { position: absolute; right: 1rem; bottom: 1rem; color: var(--muted); }
 
 /* O que vestir: as referências em carrossel, sem legenda */
 .looks-page { padding-block: 3.5rem 5rem; }

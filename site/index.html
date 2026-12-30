@@ -27,6 +27,7 @@
     <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Abrir o menu"><svg viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 2h20M2 9h20M2 16h20"/></svg></button>
     <nav class="nav" id="nav" aria-label="Atalhos">
       <a href="#inicio" data-view="historia">A história</a>
+      <a href="#evento" data-view="evento">O evento</a>
       <a href="#confirmar" data-view="confirmar">Confirmar presença</a>
       <a href="#trajes" data-view="trajes">O que vestir</a>
       <a href="#presentes" data-view="presentes">Presentes</a>
@@ -280,49 +281,44 @@
   </footer>
 </div>
 
-<!-- Página 2: confirmar presença -->
-<div class="view" id="v-confirmar" data-name="confirmar" hidden>
-  <section class="page" id="confirmar">
+<!-- Página 2: o evento, tudo o que é prático -->
+<div class="view" id="v-evento" data-name="evento" hidden>
+  <section class="page" id="evento">
     <div class="wrap">
-      <span class="label">Sábado, 23 de janeiro de 2027 · 15h às 21h</span>
-      <h1 class="page-title">Confirmar presença</h1>
-      <div class="rsvp-card" id="rsvp">
-        <p style="margin:0">Digite seu nome (ou como a gente te chama) para encontrar o seu convite. Confirme até <span class="todo" data-cfg="prazo">[data limite]</span>.</p>
-        <form class="rsvp-search" id="rsvpForm" autocomplete="off">
-          <label class="label" for="rsvpName" style="flex-basis:100%">Seu nome</label>
-          <input class="field" id="rsvpName" name="nome" type="text" placeholder="Ex.: Eduardo" enterkeyhint="search">
-          <button class="btn primary" type="submit">Buscar convite</button>
-        </form>
-        <div class="rsvp-out" id="rsvpOut" aria-live="polite"></div>
+      <span class="label">Helena &amp; Italo · 23.01.2027</span>
+      <h1 class="page-title">O evento</h1>
+      <p class="ev-date">Sábado, 23 de janeiro de 2027</p>
+      <p class="ev-sub">Uma tarde para comemorar com quem faz parte da nossa história.</p>
+      <div class="ev-cards">
+        <div class="ev-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="ideas-t">Horário</span><span class="ev-big">A partir das 15h</span><span class="ev-small">A festa não tem hora para acabar.</span></div>
+        <div class="ev-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span class="ideas-t">Local</span><span class="ev-big">Sabará, MG</span><span class="ev-small">Na casa dos pais da noiva</span></div>
       </div>
 
-      <div class="part">
-        <h3>Onde</h3>
-        <div class="facts" style="margin-top:0">
-          <span>Rua João Batista Campanha, 46</span>
-          <span class="muted">Terra Santa, Sabará, MG</span>
-        </div>
-        <button class="btn wide" type="button" id="routeBtn">Como chegar</button>
+      <h2 class="ev-h">Onde vamos comemorar?</h2>
+      <p class="ev-p">Na casa dos pais da noiva, no bairro Terra Santa, em Sabará.</p>
+      <p class="ev-addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Rua João Batista Campanha, 46 · Terra Santa · Sabará, MG</span></p>
+      <button class="btn" type="button" id="routeBtn">Como chegar <span aria-hidden="true">↗</span></button>
+
+      <h2 class="ev-h">Traje</h2>
+      <p class="ev-p">Leve, colorido e sem dress code complicado.</p>
+      <a class="text-link ev-link" href="#trajes" data-view="trajes">Ver sugestões de looks</a>
+
+      <div class="ev-rsvp">
+        <h2 class="ev-h" style="margin-top:0">Você vem?</h2>
+        <p class="ev-p">Queremos saber quem vai estar com a gente nesse dia. Confirme sua presença até <span data-cfg="prazo">[data limite]</span>.</p>
+        <a class="btn primary ev-btn" href="#confirmar" data-view="confirmar">Confirmar presença <span aria-hidden="true">→</span></a>
       </div>
 
-      <div class="part">
-        <h3>Traje</h3>
-        <p>Esporte fino e colorido. Venha com a roupa mais colorida que tiver, em cores fortes, como um campo de flores. Terno não é necessário.</p>
-        <div class="flowers" aria-hidden="true"><span class="fl f1"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--paper)"/></svg></span><span class="fl f2"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--paper)"/></svg></span><span class="fl f3"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--paper)"/></svg></span><span class="fl f4"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--paper)"/></svg></span><span class="fl f5"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--paper)"/></svg></span><span class="fl f6"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--paper)"/></svg></span><span class="fl f7"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--paper)"/></svg></span></div>
-        <a class="btn wide" href="#trajes" data-view="trajes">Ver sugestões de looks</a>
+      <h2 class="ev-h">Onde ficar</h2>
+      <p class="ev-p">Uma sugestão de hospedagem perto da comemoração.</p>
+      <div class="info-card">
+        <span class="label">Hospedagem sugerida</span>
+        <span class="info-title">Em breve</span>
+        <span class="muted">A gente vai colocar aqui uma sugestão de onde ficar perto da festa.</span>
       </div>
 
-      <div class="part">
-        <h3>Onde ficar</h3>
-        <div class="info-card">
-          <span class="label">Dica de hospedagem</span>
-          <span class="info-title">Em breve</span>
-          <span class="muted">A gente vai colocar aqui uma sugestão de onde ficar perto da festa.</span>
-        </div>
-      </div>
-
-      <div class="part">
-        <h3>Dúvidas que talvez você tenha</h3>
+      <div class="part ev-faq">
+        <h2 class="ev-h">Dúvidas que talvez você tenha</h2>
         <details><summary>Até quando posso confirmar presença?</summary><p>Até <span data-cfg="prazo">[data limite]</span>. Depois disso, vamos entender que você não poderá vir.</p></details>
         <details><summary>Vai ter cerimônia?</summary><p>Não! A gente se casa na quarta-feira, dia 20 de janeiro. No sábado, dia 23, é só comemoração.</p></details>
         <details><summary>Posso levar um acompanhante?</summary><p>Se o nome dele estiver no convite, sim. Se não estiver, temos uma situação.</p></details>
@@ -333,15 +329,43 @@
       </div>
 
       <div class="part">
-        <h3>Dúvidas</h3>
+        <h2 class="ev-h">Outra dúvida?</h2>
         <a class="btn wide" id="waBtn" href="#" target="_blank" rel="noopener">Falar com a Helena no WhatsApp</a>
       </div>
     </div>
   </section>
 </div>
 
-<!-- Página 3: presentes -->
-<!-- Página 3: o que vestir -->
+<!-- Página 3: confirmar presença, curta -->
+<div class="view" id="v-confirmar" data-name="confirmar" hidden>
+  <section class="page" id="confirmar">
+    <div class="wrap">
+      <span class="label">23 de janeiro de 2027 · Sabará, MG</span>
+      <h1 class="page-title">Confirmar presença</h1>
+      <p class="ev-sub">Digite seu nome (ou como a gente te chama) para encontrar o seu convite.</p>
+      <div class="rsvp-card" id="rsvp">
+        <p class="rsvp-due">Confirme até <span class="todo" data-cfg="prazo">[data limite]</span>.</p>
+        <form class="rsvp-search" id="rsvpForm" autocomplete="off">
+          <label class="label" for="rsvpName" style="flex-basis:100%">Seu nome</label>
+          <input class="field" id="rsvpName" name="nome" type="text" placeholder="Ex.: Eduardo" enterkeyhint="search">
+          <button class="btn primary" type="submit">Buscar convite</button>
+        </form>
+        <div class="rsvp-out" id="rsvpOut" aria-live="polite"></div>
+      </div>
+      <p class="rsvp-more">Quer conferir endereço, horário e outras informações?<br><a class="text-link" href="#evento" data-view="evento">Ver detalhes do evento</a></p>
+
+      <div class="explore">
+        <span class="ideas-t">Continue explorando</span>
+        <div class="explore-grid">
+          <a class="explore-card" href="#trajes" data-view="trajes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5 4 6l1.5 4.5L7.5 10v10.5h9V10l2 .5L20 6l-5-2.5a3 3 0 0 1-6 0z"/></svg><span class="ex-t">O que vestir?</span><span class="ex-d">Inspirações de looks</span><span class="ex-arrow" aria-hidden="true">↗</span></a>
+          <a class="explore-card" href="#presentes" data-view="presentes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8C10.5 4.5 7 4.5 7 6.5S10 8 12 8zm0 0c1.5-3.5 5-3.5 5-1.5S14 8 12 8z"/></svg><span class="ex-t">Presentes</span><span class="ex-d">Se quiser nos presentear</span><span class="ex-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Página 4: o que vestir -->
 <div class="view" id="v-trajes" data-name="trajes" hidden>
   <section class="looks-page" id="trajes">
     <div class="wrap">
