@@ -34,7 +34,6 @@
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
-  margin: 0;
   background: var(--paper); color: var(--ink);
   font-family: var(--sans); font-size: 1.05rem; line-height: 1.6; font-weight: 400;
   -webkit-font-smoothing: antialiased;
@@ -594,6 +593,7 @@ details p { color: var(--muted); }
 
 /* Página de presentes: mais clara que o resto do site; o escuro fica para os botões, o texto e a área VIP */
 body[data-view="presentes"] {
+  margin: 0; /* a faixa da área VIP vai até as bordas; as outras páginas ficam como estavam */
   --paper: #FBF8F2; --surface: #FFFFFF; --line: #EAE0CF; --tint: #F4EEE3;
   --card: #F5EFE5; --card-in: #ECE3D4;
   --vip-bg: #3A2A1E; --vip-ink: #FBF8F2; --vip-accent: #D9B77E; --vip-soft: #C9B79F;
