@@ -618,6 +618,8 @@ body[data-view="presentes"] {
 .gift-n { display: block; font-family: var(--display); font-size: 2.6rem; line-height: 1; color: var(--pen); margin-bottom: 0.5rem; }
 .gift-h { font-family: var(--display); font-weight: 400; font-size: clamp(1.6rem, 6vw, 2rem); line-height: 1.15; margin: 0; }
 .gift-hint { color: var(--muted); }
+.inline-btn { display: inline-block; padding: 0 0.55em; border: 1px solid var(--ink); color: var(--ink); text-decoration: none; font-family: var(--sans); font-size: 0.78em; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.7; }
+.inline-btn:hover { background: var(--ink); color: var(--surface); }
 .wide { display: flex; width: 100%; box-sizing: border-box; margin-top: 1.4rem; }
 @media (min-width: 40rem) { .gift-way .wide { width: auto; display: inline-flex; } }
 .btn.is-soon { opacity: 0.55; cursor: default; pointer-events: none; }
