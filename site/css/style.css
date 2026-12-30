@@ -595,35 +595,44 @@ details p { color: var(--muted); }
 /* Página de presentes: mais clara que o resto do site; o escuro fica para os botões, o texto e a área VIP */
 body[data-view="presentes"] {
   --paper: #FBF8F2; --surface: #FFFFFF; --line: #EAE0CF; --tint: #F4EEE3;
+  --card: #F5EFE5; --card-in: #ECE3D4;
   --vip-bg: #3A2A1E; --vip-ink: #FBF8F2; --vip-accent: #D9B77E; --vip-soft: #C9B79F;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) body[data-view="presentes"] {
     --paper: #1E1811; --surface: #2A2219; --line: #43372A; --tint: #251E16;
+    --card: #261F17; --card-in: #312719;
     --vip-bg: #EDE3D3; --vip-ink: #2A1F16; --vip-accent: #8A5530; --vip-soft: #6F5D49;
   }
 }
 :root[data-theme="dark"] body[data-view="presentes"] {
   --paper: #1E1811; --surface: #2A2219; --line: #43372A; --tint: #251E16;
+  --card: #261F17; --card-in: #312719;
   --vip-bg: #EDE3D3; --vip-ink: #2A1F16; --vip-accent: #8A5530; --vip-soft: #6F5D49;
 }
 .gift-intro { padding-block: 3.5rem 1rem; }
 .gift-intro .official.lead { margin-top: 1rem; }
 .gift-sub { margin: 1rem 0 0; color: var(--muted); }
-.gift-list { padding-bottom: 1rem; }
-.gift-way { padding-block: 2.6rem; border-top: 1px solid var(--line); scroll-margin-top: 4rem; }
-.gift-way:first-child { margin-top: 1.4rem; }
+.gift-list { display: grid; gap: 1rem; padding-block: 1.6rem 2.6rem; }
+.gift-way { padding: 1.4rem 1.2rem; background: var(--card); border-radius: 0.9rem; scroll-margin-top: 4.5rem; }
 .gift-way p { margin: 0.8rem 0 0; }
 .gift-way strong { font-weight: 500; }
-.gift-n { display: block; font-family: var(--display); font-size: 2.6rem; line-height: 1; color: var(--pen); margin-bottom: 0.5rem; }
-.gift-h { font-family: var(--display); font-weight: 400; font-size: clamp(1.6rem, 6vw, 2rem); line-height: 1.15; margin: 0; }
+.gift-n { display: block; font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.08em; color: var(--pen); margin-bottom: 0.7rem; }
+.gift-h { font-family: var(--display); font-weight: 400; font-size: clamp(1.5rem, 5.6vw, 1.9rem); line-height: 1.15; margin: 0; }
+.ideas { margin-top: 1rem; padding: 0.9rem 0.9rem 1rem; background: var(--card-in); border-radius: 0.6rem; }
+.ideas-t { display: block; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.ideas ul { list-style: none; padding: 0; margin: 0.6rem 0 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.ideas li { padding: 0.35rem 0.8rem; background: var(--surface); border-radius: 2rem; font-size: 0.88rem; line-height: 1.4; }
+.gift-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; margin-top: 1.2rem; }
+.gift-foot span { color: var(--muted); font-size: 0.95rem; }
+.gift-foot .btn { flex: none; }
 .gift-hint { color: var(--muted); }
 .inline-btn { display: inline-block; padding: 0 0.55em; border: 1px solid var(--ink); color: var(--ink); text-decoration: none; font-family: var(--sans); font-size: 0.78em; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.7; }
 .inline-btn:hover { background: var(--ink); color: var(--surface); }
 .wide { display: flex; width: 100%; box-sizing: border-box; margin-top: 1.4rem; }
 @media (min-width: 40rem) { .gift-way .wide { width: auto; display: inline-flex; } }
 .btn.is-soon { opacity: 0.55; cursor: default; pointer-events: none; }
-.pix-card { margin-top: 1.4rem; padding: 1.3rem 1.2rem; background: var(--surface); border: 1px solid var(--line); display: grid; gap: 0.35rem; }
+.pix-card { margin-top: 1.4rem; padding: 1.3rem 1.2rem; background: var(--surface); border-radius: 0.6rem; display: grid; gap: 0.35rem; }
 .pix-name { font-family: var(--display); font-size: 1.3rem; }
 .pix-type { margin-top: 0.2rem; font-size: 0.92rem; color: var(--muted); }
 .pix-key { font-family: var(--mono); font-size: clamp(0.66rem, 3.2vw, 0.95rem); letter-spacing: 0; white-space: nowrap; }
