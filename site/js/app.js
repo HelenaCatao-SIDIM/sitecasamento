@@ -191,8 +191,8 @@
     },
     presentes: {
       title: "Antes de continuar…",
-      html: `<p class="big">Ter você com a gente no dia 23 é muito mais importante do que qualquer presente.</p>
-             <p style="margin:0.9rem 0 0">Se quiser nos dar alguma coisa, vamos receber com muito carinho. Mas não queremos que a escolha de um presente seja uma preocupação para ninguém.</p>
+      html: `<p class="pop-lead">Ter você com a gente no dia 23 é muito mais importante do que qualquer presente.</p>
+             <p class="pop-text">Se quiser nos dar alguma coisa, vamos receber com muito carinho. Mas não queremos que a escolha de um presente seja uma preocupação para ninguém.</p>
              <button class="btn primary" type="button" data-close style="margin-top:1.4rem;width:100%">Entendi. Ver os presentes</button>`,
     },
     pai: {

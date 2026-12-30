@@ -576,6 +576,8 @@ details p { color: var(--muted); }
 .x:hover { color: var(--ink); }
 .modal-card .big { font-family: var(--display); font-size: 1.5rem; margin: 0.8rem 0 0; line-height: 1.3; }
 .modal-card .photo { margin-top: 1rem; }
+.pop-lead { margin: 0.8rem 0 0; font-family: var(--sans); font-weight: 500; font-size: 1.35rem; line-height: 1.3; }
+.pop-text { margin: 0.8rem 0 0; color: var(--muted); }
 .intro-list { margin: 0.6rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.45rem; }
 .intro-list li::before { content: "·"; color: var(--pen); margin-right: 0.5rem; font-weight: 700; }
 .demo-struck { text-decoration: line-through; text-decoration-thickness: 2px; background: color-mix(in srgb, var(--pen) 16%, transparent); padding: 0 0.15em; border-radius: 0.2em; }
