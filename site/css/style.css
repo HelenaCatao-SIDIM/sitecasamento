@@ -592,20 +592,20 @@ details p { color: var(--muted); }
 .gift-img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
 
 /* Página de presentes: mais clara que o resto do site; o escuro fica para os botões, o texto e a área VIP */
-body[data-view="presentes"] {
+body[data-view="presentes"], body[data-view="trajes"] {
   margin: 0; /* a faixa da área VIP vai até as bordas; as outras páginas ficam como estavam */
   --paper: #FBF8F2; --surface: #FFFFFF; --line: #EAE0CF; --tint: #F4EEE3;
   --card: #F5EFE5; --card-in: #ECE3D4;
   --vip-bg: #3A2A1E; --vip-ink: #FBF8F2; --vip-accent: #D9B77E; --vip-soft: #C9B79F;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) body[data-view="presentes"] {
+  :root:not([data-theme="light"]) body[data-view="presentes"], :root:not([data-theme="light"]) body[data-view="trajes"] {
     --paper: #1E1811; --surface: #2A2219; --line: #43372A; --tint: #251E16;
     --card: #261F17; --card-in: #312719;
     --vip-bg: #EDE3D3; --vip-ink: #2A1F16; --vip-accent: #8A5530; --vip-soft: #6F5D49;
   }
 }
-:root[data-theme="dark"] body[data-view="presentes"] {
+:root[data-theme="dark"] body[data-view="presentes"], :root[data-theme="dark"] body[data-view="trajes"] {
   --paper: #1E1811; --surface: #2A2219; --line: #43372A; --tint: #251E16;
   --card: #261F17; --card-in: #312719;
   --vip-bg: #EDE3D3; --vip-ink: #2A1F16; --vip-accent: #8A5530; --vip-soft: #6F5D49;
@@ -667,6 +667,35 @@ body[data-view="presentes"] {
 .vip-fine { margin: 1.6rem 0 0; font-size: 0.78rem; line-height: 1.5; color: var(--vip-soft); }
 .vip-btn { border-color: var(--vip-accent); background: var(--vip-accent); color: var(--vip-bg); }
 .vip-btn:hover { background: transparent; color: var(--vip-accent); }
+
+/* O que vestir: as referências em carrossel, sem legenda */
+.looks-page { padding-block: 3.5rem 5rem; }
+.looks-page .official.lead { margin-top: 1rem; }
+.looks-note { margin: 1.6rem 0 0.6rem; padding: 1rem 1.1rem; background: var(--card); border-radius: 0.9rem; font-size: 0.98rem; }
+.looks-note strong { font-weight: 500; }
+.looks-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-top: 2.6rem; }
+.looks-desc { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.95rem; }
+.looks-arrows { display: flex; gap: 0.5rem; flex: none; }
+.looks-arrow { width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.looks-arrow:hover { border-color: var(--ink); }
+.looks { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; gap: 0.7rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; scrollbar-width: none; }
+.looks::-webkit-scrollbar { display: none; }
+.looks li { flex: 0 0 calc((100% - 1.4rem) / 3); min-width: 0; scroll-snap-align: start; }
+.looks img { display: block; width: 100%; aspect-ratio: 3 / 4.4; object-fit: cover; object-position: 50% 22%; background: var(--tint); border-radius: 0.6rem; }
+@media (max-width: 40rem) { .looks li { flex-basis: 44%; } }
+.looks-progress { display: flex; align-items: center; gap: 0.8rem; margin-top: 0.9rem; }
+.looks-rail { flex: 1; max-width: 11rem; height: 2px; background: var(--line); overflow: hidden; }
+.looks-fill { display: block; height: 100%; width: 10%; background: var(--pen); transition: width .2s; }
+.looks-count { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.havaianas { margin-top: 3rem; padding: 1.4rem 1.2rem; background: var(--card); border-radius: 0.9rem; }
+.havaianas p { margin: 0.6rem 0 0; }
+.hv-q { font-family: var(--display); font-size: clamp(1.5rem, 5.6vw, 1.9rem); line-height: 1.15; margin-top: 0.5rem !important; }
+.havaianas .btn { margin-top: 1.1rem; }
+.hv-answer { margin-top: 1.1rem; padding: 1rem 1.1rem; background: var(--surface); border-radius: 0.6rem; }
+.hv-answer p:first-child { margin-top: 0; }
+.hv-a { font-family: var(--display); font-size: 1.5rem; line-height: 1.2; }
+.hv-fine { font-family: var(--body); font-style: italic; color: var(--muted); font-size: 0.95rem; }
+.looks-foot { margin: 2rem 0 0; color: var(--muted); font-size: 0.9rem; }
 
 /* Confirmar presença: o formulário primeiro */
 .rsvp-card { margin-top: 1.6rem; padding: 1.3rem 1.2rem 1.4rem; background: var(--surface); }

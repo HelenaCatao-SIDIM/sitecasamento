@@ -598,20 +598,20 @@ details p { color: var(--muted); }
 .gift-img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
 
 /* Página de presentes: mais clara que o resto do site; o escuro fica para os botões, o texto e a área VIP */
-body[data-view="presentes"] {
+body[data-view="presentes"], body[data-view="trajes"] {
   margin: 0; /* a faixa da área VIP vai até as bordas; as outras páginas ficam como estavam */
   --paper: #FBF8F2; --surface: #FFFFFF; --line: #EAE0CF; --tint: #F4EEE3;
   --card: #F5EFE5; --card-in: #ECE3D4;
   --vip-bg: #3A2A1E; --vip-ink: #FBF8F2; --vip-accent: #D9B77E; --vip-soft: #C9B79F;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) body[data-view="presentes"] {
+  :root:not([data-theme="light"]) body[data-view="presentes"], :root:not([data-theme="light"]) body[data-view="trajes"] {
     --paper: #1E1811; --surface: #2A2219; --line: #43372A; --tint: #251E16;
     --card: #261F17; --card-in: #312719;
     --vip-bg: #EDE3D3; --vip-ink: #2A1F16; --vip-accent: #8A5530; --vip-soft: #6F5D49;
   }
 }
-:root[data-theme="dark"] body[data-view="presentes"] {
+:root[data-theme="dark"] body[data-view="presentes"], :root[data-theme="dark"] body[data-view="trajes"] {
   --paper: #1E1811; --surface: #2A2219; --line: #43372A; --tint: #251E16;
   --card: #261F17; --card-in: #312719;
   --vip-bg: #EDE3D3; --vip-ink: #2A1F16; --vip-accent: #8A5530; --vip-soft: #6F5D49;
@@ -674,6 +674,35 @@ body[data-view="presentes"] {
 .vip-btn { border-color: var(--vip-accent); background: var(--vip-accent); color: var(--vip-bg); }
 .vip-btn:hover { background: transparent; color: var(--vip-accent); }
 
+/* O que vestir: as referências em carrossel, sem legenda */
+.looks-page { padding-block: 3.5rem 5rem; }
+.looks-page .official.lead { margin-top: 1rem; }
+.looks-note { margin: 1.6rem 0 0.6rem; padding: 1rem 1.1rem; background: var(--card); border-radius: 0.9rem; font-size: 0.98rem; }
+.looks-note strong { font-weight: 500; }
+.looks-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-top: 2.6rem; }
+.looks-desc { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.95rem; }
+.looks-arrows { display: flex; gap: 0.5rem; flex: none; }
+.looks-arrow { width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.looks-arrow:hover { border-color: var(--ink); }
+.looks { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; gap: 0.7rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; scrollbar-width: none; }
+.looks::-webkit-scrollbar { display: none; }
+.looks li { flex: 0 0 calc((100% - 1.4rem) / 3); min-width: 0; scroll-snap-align: start; }
+.looks img { display: block; width: 100%; aspect-ratio: 3 / 4.4; object-fit: cover; object-position: 50% 22%; background: var(--tint); border-radius: 0.6rem; }
+@media (max-width: 40rem) { .looks li { flex-basis: 44%; } }
+.looks-progress { display: flex; align-items: center; gap: 0.8rem; margin-top: 0.9rem; }
+.looks-rail { flex: 1; max-width: 11rem; height: 2px; background: var(--line); overflow: hidden; }
+.looks-fill { display: block; height: 100%; width: 10%; background: var(--pen); transition: width .2s; }
+.looks-count { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.havaianas { margin-top: 3rem; padding: 1.4rem 1.2rem; background: var(--card); border-radius: 0.9rem; }
+.havaianas p { margin: 0.6rem 0 0; }
+.hv-q { font-family: var(--display); font-size: clamp(1.5rem, 5.6vw, 1.9rem); line-height: 1.15; margin-top: 0.5rem !important; }
+.havaianas .btn { margin-top: 1.1rem; }
+.hv-answer { margin-top: 1.1rem; padding: 1rem 1.1rem; background: var(--surface); border-radius: 0.6rem; }
+.hv-answer p:first-child { margin-top: 0; }
+.hv-a { font-family: var(--display); font-size: 1.5rem; line-height: 1.2; }
+.hv-fine { font-family: var(--body); font-style: italic; color: var(--muted); font-size: 0.95rem; }
+.looks-foot { margin: 2rem 0 0; color: var(--muted); font-size: 0.9rem; }
+
 /* Confirmar presença: o formulário primeiro */
 .rsvp-card { margin-top: 1.6rem; padding: 1.3rem 1.2rem 1.4rem; background: var(--surface); }
 .rsvp-card .rsvp-search { margin-top: 1.1rem; }
@@ -698,6 +727,7 @@ body[data-view="presentes"] {
     <nav class="nav" id="nav" aria-label="Atalhos">
       <a href="#inicio" data-view="historia">A história</a>
       <a href="#confirmar" data-view="confirmar">Confirmar presença</a>
+      <a href="#trajes" data-view="trajes">O que vestir</a>
       <a href="#presentes" data-view="presentes">Presentes</a>
     </nav>
   </div>
@@ -978,6 +1008,7 @@ body[data-view="presentes"] {
         <h3>Traje</h3>
         <p>Esporte fino e colorido. Venha com a roupa mais colorida que tiver, em cores fortes, como um campo de flores. Terno não é necessário.</p>
         <div class="flowers" aria-hidden="true"><span class="fl f1"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--paper)"/></svg></span><span class="fl f2"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--paper)"/></svg></span><span class="fl f3"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--paper)"/></svg></span><span class="fl f4"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--paper)"/></svg></span><span class="fl f5"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--paper)"/></svg></span><span class="fl f6"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--paper)"/></svg></span><span class="fl f7"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--paper)"/></svg></span></div>
+        <a class="btn wide" href="#trajes" data-view="trajes">Ver sugestões de looks</a>
       </div>
 
       <div class="part">
@@ -1007,6 +1038,58 @@ body[data-view="presentes"] {
 </div>
 
 <!-- Página 3: presentes -->
+<!-- Página 3: o que vestir -->
+<div class="view" id="v-trajes" data-name="trajes" hidden>
+  <section class="looks-page" id="trajes">
+    <div class="wrap">
+      <span class="label">Guia dos convidados</span>
+      <h1 class="page-title">O que vestir?</h1>
+      <p class="official lead">A ideia é uma festa leve, colorida e sem grandes formalidades. Pense em um aniversário especial: escolha uma roupa bonita, confortável e que tenha a sua cara.</p>
+      <div class="looks-note"><strong>Sem dress code complicado.</strong> Estas fotos são referências, não regras. Pode usar cor, estampa, vestido curto, midi ou longo. Para eles, polo ou camisa com calça. Terno e gravata não são necessários.</div>
+
+      <div class="looks-head">
+        <div>
+          <h2 class="gift-h">Para elas</h2>
+          <p class="looks-desc">Deslize para o lado e escolha sua inspiração.</p>
+        </div>
+        <div class="looks-arrows">
+          <button class="looks-arrow" type="button" data-move="looks-elas" data-dir="-1" aria-label="Fotos anteriores">‹</button>
+          <button class="looks-arrow" type="button" data-move="looks-elas" data-dir="1" aria-label="Próximas fotos">›</button>
+        </div>
+      </div>
+      <ul class="looks" id="looks-elas" tabindex="0" aria-label="Referências: para elas"><li><img src="midia/ela-01.webp" alt="Vestido rosa de babados" loading="lazy"></li><li><img src="midia/ela-02.webp" alt="Vestido longo laranja" loading="lazy"></li><li><img src="midia/ela-03.webp" alt="Vestido azul de amarrar no pescoço" loading="lazy"></li><li><img src="midia/ela-04.webp" alt="Vestido verde-oliva midi" loading="lazy"></li><li><img src="midia/ela-05.webp" alt="Vestido longo estampado de flores" loading="lazy"></li><li><img src="midia/ela-06.webp" alt="Vestido estampado de alças" loading="lazy"></li><li><img src="midia/ela-07.webp" alt="Vestido azul-claro de babados" loading="lazy"></li><li><img src="midia/ela-08.webp" alt="Vestido longo azul plissado" loading="lazy"></li><li><img src="midia/ela-09.webp" alt="Vestido longo vermelho" loading="lazy"></li><li><img src="midia/ela-10.webp" alt="Vestido longo estampado em aquarela" loading="lazy"></li><li><img src="midia/ela-11.webp" alt="Vestido rosé de babados" loading="lazy"></li><li><img src="midia/ela-12.webp" alt="Vestido longo laranja tomara que caia" loading="lazy"></li><li><img src="midia/ela-13.webp" alt="Vestido estampado rosa" loading="lazy"></li><li><img src="midia/ela-14.webp" alt="Vestido longo azul-marinho" loading="lazy"></li><li><img src="midia/ela-15.webp" alt="Vestido laranja curto" loading="lazy"></li></ul>
+      <div class="looks-progress"><span class="looks-rail"><span class="looks-fill" id="fill-looks-elas"></span></span><span class="looks-count" id="count-looks-elas"></span></div>
+
+      <div class="looks-head">
+        <div>
+          <h2 class="gift-h">Para eles</h2>
+          <p class="looks-desc">Casual arrumado. Sem terno, sem gravata.</p>
+        </div>
+        <div class="looks-arrows">
+          <button class="looks-arrow" type="button" data-move="looks-eles" data-dir="-1" aria-label="Fotos anteriores">‹</button>
+          <button class="looks-arrow" type="button" data-move="looks-eles" data-dir="1" aria-label="Próximas fotos">›</button>
+        </div>
+      </div>
+      <ul class="looks" id="looks-eles" tabindex="0" aria-label="Referências: para eles"><li><img src="midia/ele-01.webp" alt="Camisa azul e calça clara" loading="lazy"></li><li><img src="midia/ele-02.webp" alt="Camisa verde e calça clara" loading="lazy"></li><li><img src="midia/ele-03.webp" alt="Camiseta branca e calça bege" loading="lazy"></li><li><img src="midia/ele-04.webp" alt="Polo clara e calça" loading="lazy"></li><li><img src="midia/ele-05.webp" alt="Camisa leve e calça" loading="lazy"></li></ul>
+      <div class="looks-progress"><span class="looks-rail"><span class="looks-fill" id="fill-looks-eles"></span></span><span class="looks-count" id="count-looks-eles"></span></div>
+
+      <div class="havaianas">
+        <span class="ideas-t">Esclarecimento necessário</span>
+        <p class="hv-q">Pode ir de Havaianas?</p>
+        <p>Depois de recebermos essa pergunta mais vezes do que imaginávamos, resolvemos emitir um parecer oficial.</p>
+        <button class="btn" type="button" id="hvBtn" aria-expanded="false" aria-controls="hvAnswer">Consultar parecer dos noivos ↗</button>
+        <div class="hv-answer" id="hvAnswer" hidden>
+          <p class="hv-a">Para chegar? Não. 😂</p>
+          <p>Mas pode levar na bolsa, no carro ou onde couber.</p>
+          <p>A festa não tem hora para acabar, e a gente não quer ninguém indo embora porque o pé cansou!</p>
+          <p class="hv-fine">Fica autorizada a substituição do calçado após o início das comemorações.</p>
+        </div>
+      </div>
+      <p class="looks-foot">Inspirações de estilo. Ninguém precisa comprar uma roupa nova para comemorar com a gente.</p>
+    </div>
+  </section>
+</div>
+
 <div class="view" id="v-presentes" data-name="presentes" hidden>
   <section class="gift-intro" id="presentes">
     <div class="wrap">
@@ -1612,6 +1695,30 @@ window.SITE_CONFIG = {
     try { navigator.clipboard.writeText(pixKey.textContent.trim()).then(done, fallback); } catch { fallback(); }
   });
 
+  // ---------- o que vestir: carrosséis das referências e o parecer das Havaianas ----------
+  document.querySelectorAll(".looks").forEach((t) => {
+    const count = document.getElementById("count-" + t.id);
+    const fill = document.getElementById("fill-" + t.id);
+    const step = () => (t.children[1] ? t.children[1].offsetLeft - t.children[0].offsetLeft : t.clientWidth);
+    const update = () => {
+      const n = t.children.length;
+      const max = t.scrollWidth - t.clientWidth;
+      const i = t.scrollLeft >= max - 2 ? n : Math.min(n, Math.round(t.scrollLeft / step()) + 1); // no fim, a última foto
+      count.textContent = String(i).padStart(2, "0") + " / " + String(n).padStart(2, "0");
+      fill.style.width = (max > 0 ? Math.max(8, 100 * (t.scrollLeft + t.clientWidth) / t.scrollWidth) : 100) + "%";
+    };
+    const go = (dir) => t.scrollBy({ left: dir * step() * Math.max(1, Math.floor(t.clientWidth / step())), behavior: reduce ? "auto" : "smooth" });
+    t.addEventListener("scroll", update, { passive: true });
+    t.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); go(e.key === "ArrowRight" ? 1 : -1); } });
+    document.querySelectorAll(`[data-move="${t.id}"]`).forEach((b) => b.addEventListener("click", () => go(Number(b.dataset.dir))));
+    new ResizeObserver(update).observe(t);
+  });
+  const hvBtn = document.getElementById("hvBtn");
+  hvBtn.addEventListener("click", () => {
+    const a = document.getElementById("hvAnswer");
+    a.hidden = !a.hidden; hvBtn.setAttribute("aria-expanded", String(!a.hidden));
+  });
+
   // ---------- textos que vêm da configuração ----------
   const fill = (key, html) => document.querySelectorAll(`[data-cfg="${key}"]`).forEach((el) => { el.innerHTML = html; el.classList.remove("todo"); });
   if (CFG.prazoConfirmacao) fill("prazo", esc(CFG.prazoConfirmacao));
@@ -1626,7 +1733,7 @@ window.SITE_CONFIG = {
   const views = [...document.querySelectorAll(".view")];
   const showView = (name) => {
     views.forEach((v) => { v.hidden = v.dataset.name !== name; });
-    document.body.dataset.view = name; // a página de presentes tem a paleta mais clara
+    document.body.dataset.view = name; // presentes e o que vestir têm a paleta mais clara
     if (name === "presentes") setTimeout(() => openModal("presentes"), 250); // toda vez que entra
     document.querySelectorAll(".nav a").forEach((a) => {
       if (a.dataset.view === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
@@ -1650,6 +1757,7 @@ window.SITE_CONFIG = {
   const h = location.hash.slice(1);
   if (h === "confirmar" || h === "rsvp") showView("confirmar");
   else if (h === "presentes") showView("presentes");
+  else if (h === "trajes") showView("trajes");
   else if (h && /^[\w.~-]+$/.test(h) && document.getElementById(h)) {
     requestAnimationFrame(() => document.getElementById(h).scrollIntoView());
   }
