@@ -338,73 +338,68 @@
 
 <!-- Página 3: presentes -->
 <div class="view" id="v-presentes" data-name="presentes" hidden>
-  <section class="band" id="presentes">
+  <section class="gift-intro" id="presentes">
     <div class="wrap">
       <div class="thanks" id="thanks" hidden></div>
       <h1 class="page-title">Presentes</h1>
-      <p class="official lead" style="margin-top:1rem">A gente está começando a montar a nossa casa. Se você quiser nos presentear, escolha o jeito que for mais fácil pra você:</p>
-      <div class="ways">
-        <button class="way" type="button" data-scroll="p-historia"><span class="way-t">Algo com história</span><span class="way-d">o que te lembrar da gente</span></button>
-        <span class="or">ou</span>
-        <button class="way" type="button" data-scroll="p-lista"><span class="way-t">Uma ideia da nossa lista</span><span class="way-d">o que ainda falta na casa</span></button>
-        <span class="or">ou</span>
-        <button class="way" type="button" data-scroll="p-pix"><span class="way-t">Um Pix</span><span class="way-d">direto pra gente</span></button>
-      </div>
+      <p class="official lead">Nossa casa está começando a ganhar forma, e adoramos a ideia de preenchê-la com pequenos detalhes que nos façam lembrar das pessoas que amamos.</p>
+      <p class="gift-sub">Se quiser nos presentear, existem algumas maneiras.</p>
     </div>
   </section>
 
-  <section class="band" id="p-historia">
-    <div class="wrap">
-      <h2 class="gift-h">Algo com história</h2>
-      <p class="official" style="margin-top:0.8rem">Se um dia você olhar para alguma coisa e pensar <em>“isso é muito a cara deles”</em>, esse pode ser o presente.</p>
-      <ul class="chips" aria-label="Pode ser">
-        <li>novo</li><li>garimpado</li><li>feito à mão</li><li>trazido de viagem</li><li>algo que já foi seu</li>
-      </ul>
-      <figure class="memory">
-        <svg class="key-art" viewBox="0 0 140 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="22" cy="28" r="14" /><circle cx="22" cy="28" r="6" />
-          <path d="M10 18 C 4 10, 14 4, 18 12 M10 38 C 4 46, 14 52, 18 44 M34 18 C 40 10, 30 4, 26 12" stroke-width="1.1" />
-          <path d="M36 28 H 124" /><path d="M36 25 H 46 M36 31 H 46" stroke-width="1.1" />
-          <path d="M102 28 v 10 h 5 v -6 h 5 v 9 h 5 v -13" /><path d="M124 28 l 4 -3 M124 28 l 4 3" stroke-width="1.1" />
-        </svg>
-        <blockquote>A ideia é que, daqui a alguns anos, a gente olhe para aquilo e lembre de quem deu.</blockquote>
-      </figure>
-    </div>
-  </section>
+  <div class="wrap gift-list">
+    <section class="gift-way" id="p-historia">
+      <span class="gift-n">01</span>
+      <h2 class="gift-h">Me dê uma coisa com significado</h2>
+      <p>Se encontrar alguma coisa e pensar <em>“isso é a cara deles”</em>, provavelmente vamos amar.</p>
+      <p>Pode ser algo feito à mão, uma lembrança de viagem, uma peça antiga, um bordado ou até um ensinamento que você gostaria de deixar para a nossa vida a dois.</p>
+      <p>Não precisa estar em nenhuma lista. <strong>A graça é justamente saber que você pensou na gente.</strong></p>
+      <p class="gift-hint">Pensou em algo especial? Pode mandar uma mensagem para combinarmos. Mas, se preferir fazer surpresa, também vamos adorar!</p>
+      <a class="btn wide" data-wa="Oi! Pensei num presente especial pra vocês, vamos combinar?" href="#" target="_blank" rel="noopener">Conversar com os noivos</a>
+    </section>
 
-  <section class="band alt" id="p-lista">
-    <div class="wrap">
-      <p class="or">ou</p>
-      <h2 class="gift-h">Uma ideia da nossa lista</h2>
-      <p class="official" style="margin-top:0.8rem">Pra facilitar, separamos algumas coisas que ainda faltam na casa. É só uma referência, não precisa seguir à risca.</p>
-      <div class="rooms">
-        <div class="room"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h18v7a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z" /><path d="M24 13h2.5a3 3 0 0 1 0 6H24" /><path d="M4 28h24" /><path d="M12 4c-1 2 1 3 0 5M17 4c-1 2 1 3 0 5" stroke-width="1.1" /></svg><span>Cozinha</span></div>
-        <div class="room"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="17" r="10" /><circle cx="16" cy="17" r="6" stroke-width="1.1" /><path d="M3 6v8a2 2 0 0 0 2 2v12M3 6v5M5 6v5M7 6v8a2 2 0 0 1-2 2" stroke-width="1.1" /><path d="M29 6c-2 1-2 6 0 9v13" stroke-width="1.1" /></svg><span>Mesa</span></div>
-        <div class="room"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 26V10M29 26v-6M3 20h26M3 16h9v4" /><path d="M12 16h13a4 4 0 0 1 4 4" /><circle cx="7.5" cy="13" r="2.2" stroke-width="1.1" /></svg><span>Quarto</span></div>
-      </div>
-      <a class="btn primary big-btn wide" id="listaBtn" href="#" target="_blank" rel="noopener">Ver dicas de presente</a>
-    </div>
-  </section>
+    <section class="gift-way" id="p-lista">
+      <span class="gift-n">02</span>
+      <h2 class="gift-h">Nos ajude a montar nossa casa</h2>
+      <p>Para quem prefere uma ajudinha na hora de escolher, montamos uma lista na Amazon com coisas que queremos para nossa casa.</p>
+      <p>Ao comprar pela lista, <strong>o presente é enviado diretamente para nossa casa</strong>, e você ainda pode deixar um recadinho para acompanhar a entrega.</p>
+      <a class="btn primary wide" id="listaBtn" href="#" target="_blank" rel="noopener">Ver nossa lista na Amazon</a>
+    </section>
 
-  <section class="band" id="p-pix">
-    <div class="wrap">
-      <p class="or">ou</p>
-      <h2 class="gift-h">Um Pix</h2>
-      <p class="official" style="margin-top:0.8rem">Se for mais prático, pode mandar um presente em dinheiro.</p>
+    <section class="gift-way" id="p-pix">
+      <span class="gift-n">03</span>
+      <h2 class="gift-h">Faça o Pix se você quiser</h2>
+      <p>Temos a felicidade de já ter o essencial para começar nossa vida juntos. Mas, se para você for mais prático, também deixamos essa opção.</p>
       <div class="pix-card">
-        <span class="label">Pix</span>
         <span class="pix-name"><span id="pixName" class="todo">[nome do titular]</span></span>
         <span class="pix-type" id="pixType">Chave</span>
         <span class="pix-key todo" id="pixKey">[chave Pix]</span>
-        <button class="btn primary wide" type="button" id="pixCopy">Copiar chave</button>
+        <button class="btn wide" type="button" id="pixCopy">Copiar chave Pix</button>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <section class="band alt">
+  <section class="vip-band" id="p-vip">
     <div class="wrap">
-      <p class="official lead">E se não quiser dar nada, tudo bem também.</p>
-      <p class="gift-end">Fique à vontade: o que importa mesmo é você estar lá com a gente.</p>
+      <div class="vip-pass">
+        <div class="vip-head">
+          <span class="vip-tag">Área VIP</span>
+          <span class="vip-level">Patrocínio master</span>
+        </div>
+        <p class="vip-sub">Para quem acordou se sentindo especialmente generoso.</p>
+        <p class="vip-text">Pensando em nos presentear com uma geladeira, um colchão ou algum outro presentão? Temos uma categoria especial para você.</p>
+        <p class="vip-label">Benefícios exclusivos do patrocinador</p>
+        <ul class="vip-perks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V10l9-6 9 6v10" /><path d="M9 20v-5h6v5" /></svg>
+            <span><strong>Uma diária na Pousada Catão de Moura</strong><small>Café da manhã mediante negociação prévia.</small></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v8a2 2 0 0 0 2 2v8M5 3v4M7 3v4M9 3v8a2 2 0 0 1-2 2" /><path d="M18 3c-2.5 1-3 6 0 9v9" /></svg>
+            <span><strong>Um jantar preparado pelos anfitriões</strong><small>Cardápio sujeito às habilidades culinárias disponíveis no dia.</small></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
+            <span><strong>Gratidão vitalícia dos recém-casados</strong><small>Sujeita à boa convivência.</small></span></li>
+        </ul>
+        <p class="vip-fine">Regulamento não registrado em cartório. Benefícios sujeitos à disponibilidade e aprovação dos anfitriões.</p>
+        <a class="btn vip-btn wide" data-wa="Oi! Quero consultar o Patrocínio Master." href="#" target="_blank" rel="noopener">Consultar patrocínio master</a>
+      </div>
     </div>
   </section>
 </div>

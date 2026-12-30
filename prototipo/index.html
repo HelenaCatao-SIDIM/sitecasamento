@@ -40,6 +40,7 @@
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
+  margin: 0;
   background: var(--paper); color: var(--ink);
   font-family: var(--sans); font-size: 1.05rem; line-height: 1.6; font-weight: 400;
   -webkit-font-smoothing: antialiased;
@@ -597,39 +598,61 @@ details p { color: var(--muted); }
 .proto button { background: none; border: 0; padding: 0; cursor: pointer; color: var(--paper); text-decoration: underline; text-underline-offset: 3px; font: inherit; letter-spacing: inherit; text-transform: inherit; }
 .gift-img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
 
-/* Página de presentes: os três caminhos no topo, uma parte por faixa */
-.band { padding-block: 3.2rem; }
-#presentes.band { padding-top: 3.5rem; }
-.band.alt { background: color-mix(in srgb, var(--paper) 90%, var(--pen) 10%); }
-.ways { display: grid; gap: 0.35rem; margin-top: 1.8rem; }
-@media (min-width: 40rem) { .ways { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0.6rem; } }
-.or { display: block; margin: 0; text-align: center; font-family: var(--body); font-style: italic; font-size: 1.05rem; color: var(--pen); }
-.band .or { text-align: left; margin-bottom: 0.3rem; font-size: 1.15rem; }
-.ways .or { text-align: center; }
-.way { display: grid; gap: 0.15rem; align-items: baseline; text-align: left; padding: 1rem 1.1rem; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font: inherit; color: var(--ink); }
-.way:hover { border-color: var(--pen); }
-.way-n { grid-row: span 2; font-family: var(--display); font-size: 1.8rem; color: var(--pen); line-height: 1; }
-.way-t { font-family: var(--display); font-size: 1.25rem; }
-.way-d { font-size: 0.92rem; color: var(--muted); }
-.chips { list-style: none; padding: 0; margin: 1.4rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.chips li { padding: 0.35rem 0.8rem; border: 1px solid color-mix(in srgb, var(--pen) 45%, transparent); border-radius: 2rem; font-size: 0.92rem; color: var(--pen); }
-.memory { margin: 3rem 0 0.5rem; text-align: center; }
-.key-art { width: 7.5rem; height: auto; color: var(--engrave); transform: rotate(-8deg); opacity: 0.85; }
-.memory blockquote { margin: 1.2rem auto 0; max-width: 24ch; font-family: var(--body); font-style: italic; font-size: clamp(1.4rem, 5.6vw, 1.8rem); line-height: 1.4; text-wrap: balance; }
-.rooms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin-top: 1.6rem; }
-.room { display: grid; justify-items: center; gap: 0.4rem; padding: 1rem 0.4rem; background: var(--surface); color: var(--engrave); font-size: 0.9rem; }
-.room svg { width: 2.2rem; height: auto; }
-.room span { color: var(--ink); }
-.wide { display: flex; width: 100%; box-sizing: border-box; margin-top: 1.4rem; }
-.btn.is-soon { opacity: 0.55; cursor: default; pointer-events: none; }
-.pix-card { margin-top: 1.4rem; padding: 1.3rem 1.2rem; background: var(--surface); display: grid; gap: 0.35rem; }
-.pix-name { font-family: var(--display); font-size: 1.3rem; }
-.pix-type { margin-top: 0.4rem; font-size: 0.92rem; color: var(--muted); }
-.pix-key { font-family: var(--mono); font-size: clamp(0.66rem, 3.2vw, 0.95rem); letter-spacing: 0; white-space: nowrap; }
-.pix-card .wide { margin-top: 1rem; }
-.gift-end { margin: 1.8rem 0 0; font-family: var(--hand); color: var(--pen); font-size: clamp(1.5rem, 5.6vw, 1.9rem); line-height: 1.3; transform: rotate(-2deg); transform-origin: left center; }
-
+/* Página de presentes: mais clara que o resto do site; o escuro fica para os botões, o texto e a área VIP */
+body[data-view="presentes"] {
+  --paper: #FBF8F2; --surface: #FFFFFF; --line: #EAE0CF; --tint: #F4EEE3;
+  --vip-bg: #3A2A1E; --vip-ink: #FBF8F2; --vip-accent: #D9B77E; --vip-soft: #C9B79F;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body[data-view="presentes"] {
+    --paper: #1E1811; --surface: #2A2219; --line: #43372A; --tint: #251E16;
+    --vip-bg: #EDE3D3; --vip-ink: #2A1F16; --vip-accent: #8A5530; --vip-soft: #6F5D49;
+  }
+}
+:root[data-theme="dark"] body[data-view="presentes"] {
+  --paper: #1E1811; --surface: #2A2219; --line: #43372A; --tint: #251E16;
+  --vip-bg: #EDE3D3; --vip-ink: #2A1F16; --vip-accent: #8A5530; --vip-soft: #6F5D49;
+}
+.gift-intro { padding-block: 3.5rem 1rem; }
+.gift-intro .official.lead { margin-top: 1rem; }
+.gift-sub { margin: 1rem 0 0; color: var(--muted); }
+.gift-list { padding-bottom: 1rem; }
+.gift-way { padding-block: 2.6rem; border-top: 1px solid var(--line); scroll-margin-top: 4rem; }
+.gift-way:first-child { margin-top: 1.4rem; }
+.gift-way p { margin: 0.8rem 0 0; }
+.gift-way strong { font-weight: 500; }
+.gift-n { display: block; font-family: var(--display); font-size: 2.6rem; line-height: 1; color: var(--pen); margin-bottom: 0.5rem; }
 .gift-h { font-family: var(--display); font-weight: 400; font-size: clamp(1.6rem, 6vw, 2rem); line-height: 1.15; margin: 0; }
+.gift-hint { color: var(--muted); }
+.wide { display: flex; width: 100%; box-sizing: border-box; margin-top: 1.4rem; }
+@media (min-width: 40rem) { .gift-way .wide { width: auto; display: inline-flex; } }
+.btn.is-soon { opacity: 0.55; cursor: default; pointer-events: none; }
+.pix-card { margin-top: 1.4rem; padding: 1.3rem 1.2rem; background: var(--surface); border: 1px solid var(--line); display: grid; gap: 0.35rem; }
+.pix-name { font-family: var(--display); font-size: 1.3rem; }
+.pix-type { margin-top: 0.2rem; font-size: 0.92rem; color: var(--muted); }
+.pix-key { font-family: var(--mono); font-size: clamp(0.66rem, 3.2vw, 0.95rem); letter-spacing: 0; white-space: nowrap; }
+.pix-card .wide { margin-top: 1rem; width: 100%; display: flex; }
+
+/* Área VIP: o ingresso escuro no meio da página clara */
+.vip-band { padding-block: 2.6rem 5rem; background: var(--tint); }
+.vip-pass { position: relative; padding: 1.8rem 1.4rem 1.6rem; background: var(--vip-bg); color: var(--vip-ink); }
+.vip-pass::before, .vip-pass::after { content: ""; position: absolute; top: 4.6rem; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--tint); }
+.vip-pass::before { left: -0.55rem; }
+.vip-pass::after { right: -0.55rem; }
+.vip-head { display: grid; gap: 0.2rem; padding-bottom: 1.1rem; border-bottom: 1px dashed color-mix(in srgb, var(--vip-ink) 35%, transparent); }
+.vip-tag { font-family: var(--sans); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--vip-accent); }
+.vip-level { font-family: var(--display); font-size: clamp(1.9rem, 7.5vw, 2.4rem); line-height: 1.1; }
+.vip-sub { margin: 1.1rem 0 0; font-family: var(--body); font-style: italic; font-size: 1.15rem; color: var(--vip-accent); }
+.vip-text { margin: 0.8rem 0 0; }
+.vip-label { margin: 1.6rem 0 0; font-family: var(--sans); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--vip-soft); }
+.vip-perks { list-style: none; padding: 0; margin: 0.8rem 0 0; display: grid; gap: 1rem; }
+.vip-perks li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 0.8rem; align-items: start; }
+.vip-perks svg { width: 1.5rem; height: auto; margin-top: 0.15rem; color: var(--vip-accent); }
+.vip-perks strong { display: block; font-weight: 500; line-height: 1.35; }
+.vip-perks small { display: block; margin-top: 0.15rem; font-family: var(--body); font-style: italic; font-size: 0.98rem; color: var(--vip-soft); }
+.vip-fine { margin: 1.6rem 0 0; font-size: 0.78rem; line-height: 1.5; color: var(--vip-soft); }
+.vip-btn { border-color: var(--vip-accent); background: var(--vip-accent); color: var(--vip-bg); }
+.vip-btn:hover { background: transparent; color: var(--vip-accent); }
 
 /* Confirmar presença: o formulário primeiro */
 .rsvp-card { margin-top: 1.6rem; padding: 1.3rem 1.2rem 1.4rem; background: var(--surface); }
@@ -965,73 +988,68 @@ details p { color: var(--muted); }
 
 <!-- Página 3: presentes -->
 <div class="view" id="v-presentes" data-name="presentes" hidden>
-  <section class="band" id="presentes">
+  <section class="gift-intro" id="presentes">
     <div class="wrap">
       <div class="thanks" id="thanks" hidden></div>
       <h1 class="page-title">Presentes</h1>
-      <p class="official lead" style="margin-top:1rem">A gente está começando a montar a nossa casa. Se você quiser nos presentear, escolha o jeito que for mais fácil pra você:</p>
-      <div class="ways">
-        <button class="way" type="button" data-scroll="p-historia"><span class="way-t">Algo com história</span><span class="way-d">o que te lembrar da gente</span></button>
-        <span class="or">ou</span>
-        <button class="way" type="button" data-scroll="p-lista"><span class="way-t">Uma ideia da nossa lista</span><span class="way-d">o que ainda falta na casa</span></button>
-        <span class="or">ou</span>
-        <button class="way" type="button" data-scroll="p-pix"><span class="way-t">Um Pix</span><span class="way-d">direto pra gente</span></button>
-      </div>
+      <p class="official lead">Nossa casa está começando a ganhar forma, e adoramos a ideia de preenchê-la com pequenos detalhes que nos façam lembrar das pessoas que amamos.</p>
+      <p class="gift-sub">Se quiser nos presentear, existem algumas maneiras.</p>
     </div>
   </section>
 
-  <section class="band" id="p-historia">
-    <div class="wrap">
-      <h2 class="gift-h">Algo com história</h2>
-      <p class="official" style="margin-top:0.8rem">Se um dia você olhar para alguma coisa e pensar <em>“isso é muito a cara deles”</em>, esse pode ser o presente.</p>
-      <ul class="chips" aria-label="Pode ser">
-        <li>novo</li><li>garimpado</li><li>feito à mão</li><li>trazido de viagem</li><li>algo que já foi seu</li>
-      </ul>
-      <figure class="memory">
-        <svg class="key-art" viewBox="0 0 140 56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="22" cy="28" r="14" /><circle cx="22" cy="28" r="6" />
-          <path d="M10 18 C 4 10, 14 4, 18 12 M10 38 C 4 46, 14 52, 18 44 M34 18 C 40 10, 30 4, 26 12" stroke-width="1.1" />
-          <path d="M36 28 H 124" /><path d="M36 25 H 46 M36 31 H 46" stroke-width="1.1" />
-          <path d="M102 28 v 10 h 5 v -6 h 5 v 9 h 5 v -13" /><path d="M124 28 l 4 -3 M124 28 l 4 3" stroke-width="1.1" />
-        </svg>
-        <blockquote>A ideia é que, daqui a alguns anos, a gente olhe para aquilo e lembre de quem deu.</blockquote>
-      </figure>
-    </div>
-  </section>
+  <div class="wrap gift-list">
+    <section class="gift-way" id="p-historia">
+      <span class="gift-n">01</span>
+      <h2 class="gift-h">Me dê uma coisa com significado</h2>
+      <p>Se encontrar alguma coisa e pensar <em>“isso é a cara deles”</em>, provavelmente vamos amar.</p>
+      <p>Pode ser algo feito à mão, uma lembrança de viagem, uma peça antiga, um bordado ou até um ensinamento que você gostaria de deixar para a nossa vida a dois.</p>
+      <p>Não precisa estar em nenhuma lista. <strong>A graça é justamente saber que você pensou na gente.</strong></p>
+      <p class="gift-hint">Pensou em algo especial? Pode mandar uma mensagem para combinarmos. Mas, se preferir fazer surpresa, também vamos adorar!</p>
+      <a class="btn wide" data-wa="Oi! Pensei num presente especial pra vocês, vamos combinar?" href="#" target="_blank" rel="noopener">Conversar com os noivos</a>
+    </section>
 
-  <section class="band alt" id="p-lista">
-    <div class="wrap">
-      <p class="or">ou</p>
-      <h2 class="gift-h">Uma ideia da nossa lista</h2>
-      <p class="official" style="margin-top:0.8rem">Pra facilitar, separamos algumas coisas que ainda faltam na casa. É só uma referência, não precisa seguir à risca.</p>
-      <div class="rooms">
-        <div class="room"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h18v7a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z" /><path d="M24 13h2.5a3 3 0 0 1 0 6H24" /><path d="M4 28h24" /><path d="M12 4c-1 2 1 3 0 5M17 4c-1 2 1 3 0 5" stroke-width="1.1" /></svg><span>Cozinha</span></div>
-        <div class="room"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="17" r="10" /><circle cx="16" cy="17" r="6" stroke-width="1.1" /><path d="M3 6v8a2 2 0 0 0 2 2v12M3 6v5M5 6v5M7 6v8a2 2 0 0 1-2 2" stroke-width="1.1" /><path d="M29 6c-2 1-2 6 0 9v13" stroke-width="1.1" /></svg><span>Mesa</span></div>
-        <div class="room"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 26V10M29 26v-6M3 20h26M3 16h9v4" /><path d="M12 16h13a4 4 0 0 1 4 4" /><circle cx="7.5" cy="13" r="2.2" stroke-width="1.1" /></svg><span>Quarto</span></div>
-      </div>
-      <a class="btn primary big-btn wide" id="listaBtn" href="#" target="_blank" rel="noopener">Ver dicas de presente</a>
-    </div>
-  </section>
+    <section class="gift-way" id="p-lista">
+      <span class="gift-n">02</span>
+      <h2 class="gift-h">Nos ajude a montar nossa casa</h2>
+      <p>Para quem prefere uma ajudinha na hora de escolher, montamos uma lista na Amazon com coisas que queremos para nossa casa.</p>
+      <p>Ao comprar pela lista, <strong>o presente é enviado diretamente para nossa casa</strong>, e você ainda pode deixar um recadinho para acompanhar a entrega.</p>
+      <a class="btn primary wide" id="listaBtn" href="#" target="_blank" rel="noopener">Ver nossa lista na Amazon</a>
+    </section>
 
-  <section class="band" id="p-pix">
-    <div class="wrap">
-      <p class="or">ou</p>
-      <h2 class="gift-h">Um Pix</h2>
-      <p class="official" style="margin-top:0.8rem">Se for mais prático, pode mandar um presente em dinheiro.</p>
+    <section class="gift-way" id="p-pix">
+      <span class="gift-n">03</span>
+      <h2 class="gift-h">Faça o Pix se você quiser</h2>
+      <p>Temos a felicidade de já ter o essencial para começar nossa vida juntos. Mas, se para você for mais prático, também deixamos essa opção.</p>
       <div class="pix-card">
-        <span class="label">Pix</span>
         <span class="pix-name"><span id="pixName" class="todo">[nome do titular]</span></span>
         <span class="pix-type" id="pixType">Chave</span>
         <span class="pix-key todo" id="pixKey">[chave Pix]</span>
-        <button class="btn primary wide" type="button" id="pixCopy">Copiar chave</button>
+        <button class="btn wide" type="button" id="pixCopy">Copiar chave Pix</button>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <section class="band alt">
+  <section class="vip-band" id="p-vip">
     <div class="wrap">
-      <p class="official lead">E se não quiser dar nada, tudo bem também.</p>
-      <p class="gift-end">Fique à vontade: o que importa mesmo é você estar lá com a gente.</p>
+      <div class="vip-pass">
+        <div class="vip-head">
+          <span class="vip-tag">Área VIP</span>
+          <span class="vip-level">Patrocínio master</span>
+        </div>
+        <p class="vip-sub">Para quem acordou se sentindo especialmente generoso.</p>
+        <p class="vip-text">Pensando em nos presentear com uma geladeira, um colchão ou algum outro presentão? Temos uma categoria especial para você.</p>
+        <p class="vip-label">Benefícios exclusivos do patrocinador</p>
+        <ul class="vip-perks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V10l9-6 9 6v10" /><path d="M9 20v-5h6v5" /></svg>
+            <span><strong>Uma diária na Pousada Catão de Moura</strong><small>Café da manhã mediante negociação prévia.</small></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v8a2 2 0 0 0 2 2v8M5 3v4M7 3v4M9 3v8a2 2 0 0 1-2 2" /><path d="M18 3c-2.5 1-3 6 0 9v9" /></svg>
+            <span><strong>Um jantar preparado pelos anfitriões</strong><small>Cardápio sujeito às habilidades culinárias disponíveis no dia.</small></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
+            <span><strong>Gratidão vitalícia dos recém-casados</strong><small>Sujeita à boa convivência.</small></span></li>
+        </ul>
+        <p class="vip-fine">Regulamento não registrado em cartório. Benefícios sujeitos à disponibilidade e aprovação dos anfitriões.</p>
+        <a class="btn vip-btn wide" data-wa="Oi! Quero consultar o Patrocínio Master." href="#" target="_blank" rel="noopener">Consultar patrocínio master</a>
+      </div>
     </div>
   </section>
 </div>
@@ -1526,10 +1544,9 @@ window.SITE_CONFIG = {
   const listaBtn = document.getElementById("listaBtn");
   if (CFG.listaPresentes) listaBtn.href = CFG.listaPresentes;
   else { listaBtn.textContent = "Lista em breve"; listaBtn.classList.add("is-soon"); listaBtn.setAttribute("aria-disabled", "true"); listaBtn.removeAttribute("href"); }
-  // os três cartões do topo levam a cada parte
-  document.addEventListener("click", (e) => {
-    const w = e.target.closest("[data-scroll]");
-    if (w) document.getElementById(w.dataset.scroll)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+  // botões que abrem o WhatsApp da Helena com a mensagem pronta
+  document.querySelectorAll("[data-wa]").forEach((a) => {
+    if (waDigits) a.href = `https://wa.me/${waDigits}?text=${encodeURIComponent(a.dataset.wa)}`; else a.hidden = true;
   });
   const pixKey = document.getElementById("pixKey");
   if (PIX.tipo) document.getElementById("pixType").textContent = "Chave " + PIX.tipo;
@@ -1539,7 +1556,7 @@ window.SITE_CONFIG = {
   }
   document.getElementById("pixCopy").addEventListener("click", (e) => {
     const c = e.currentTarget;
-    const done = () => { c.textContent = "Copiado ✓"; setTimeout(() => (c.textContent = "Copiar chave"), 2500); };
+    const done = () => { c.textContent = "Copiado ✓"; setTimeout(() => (c.textContent = "Copiar chave Pix"), 2500); };
     const fallback = () => { const r = document.createRange(); r.selectNodeContents(pixKey); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); c.textContent = "Selecionado"; };
     try { navigator.clipboard.writeText(pixKey.textContent.trim()).then(done, fallback); } catch { fallback(); }
   });
@@ -1558,6 +1575,7 @@ window.SITE_CONFIG = {
   const views = [...document.querySelectorAll(".view")];
   const showView = (name) => {
     views.forEach((v) => { v.hidden = v.dataset.name !== name; });
+    document.body.dataset.view = name; // a página de presentes tem a paleta mais clara
     document.querySelectorAll(".nav a").forEach((a) => {
       if (a.dataset.view === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
