@@ -1287,6 +1287,12 @@ window.SITE_CONFIG = {
              <p style="margin:0.6rem 0 0"><strong>toque.</strong> Tem história escondida ali.</p>
              <button class="btn primary" type="button" data-close style="margin-top:1.4rem;width:100%">Entendi, vamos lá</button>`,
     },
+    presentes: {
+      title: "Antes de continuar…",
+      html: `<p class="big">Ter você com a gente no dia 23 é muito mais importante do que qualquer presente.</p>
+             <p style="margin:0.9rem 0 0">Se quiser nos dar alguma coisa, vamos receber com muito carinho. Mas não queremos que a escolha de um presente seja uma preocupação para ninguém.</p>
+             <button class="btn primary" type="button" data-close style="margin-top:1.4rem;width:100%">Entendi. Ver os presentes</button>`,
+    },
     pai: {
       title: "Primeiro encontro",
       html: `<p class="big">Italo atravessou a cidade pra ver Helena…<br>e o pai dela.</p>
@@ -1577,6 +1583,7 @@ window.SITE_CONFIG = {
   const showView = (name) => {
     views.forEach((v) => { v.hidden = v.dataset.name !== name; });
     document.body.dataset.view = name; // a página de presentes tem a paleta mais clara
+    if (name === "presentes") setTimeout(() => openModal("presentes"), 250); // toda vez que entra
     document.querySelectorAll(".nav a").forEach((a) => {
       if (a.dataset.view === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
