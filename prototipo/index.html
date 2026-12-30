@@ -693,6 +693,8 @@ body[data-view="presentes"], body[data-view="trajes"], body[data-view="confirmar
 .ev-rsvp { margin-top: 2.6rem; padding: 1.3rem 1.2rem; background: var(--card); border-radius: 0.9rem; }
 .ev-btn { display: flex; width: 100%; box-sizing: border-box; margin-top: 1.1rem; }
 .ev-faq h2 { margin-bottom: 0.6rem; }
+.info-card .wide { margin-top: 0.8rem; }
+.info-phone { font-size: 0.88rem; text-align: center; }
 .rsvp-due { margin: 0; color: var(--muted); }
 .rsvp-more { margin: 1.4rem 0 0; text-align: center; color: var(--muted); font-size: 0.95rem; line-height: 1.9; }
 .explore { margin-top: 2.4rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
@@ -999,8 +1001,8 @@ body[data-view="presentes"], body[data-view="trajes"], body[data-view="confirmar
       <h2>A comemoração</h2>
       <div class="facts">
         <span class="date-main">Sábado, 23 de janeiro</span>
-        <span class="date-sub">2027 · das 15h às <span class="rasura soft" data-rasura="after" data-panel="afterNote"><button class="struck" type="button" data-label="21h" aria-controls="afterNote" aria-expanded="false">21h<span class="mark" aria-hidden="true">*</span></button><span class="hand">23h</span></span></span>
-        <span class="after-note" id="afterNote" hidden>*Oficialmente, 21h. Pra quem ficar, tem after.</span>
+        <span class="date-sub">2027 · das 16h30 às <span class="rasura soft" data-rasura="after" data-panel="afterNote"><button class="struck" type="button" data-label="23h30" aria-controls="afterNote" aria-expanded="false">23h30<span class="mark" aria-hidden="true">*</span></button><span class="hand">sem hora</span></span></span>
+        <span class="after-note" id="afterNote" hidden>*Oficialmente, 23h30. Pra quem ficar, tem after.</span>
         <span>Rua João Batista Campanha, 46</span>
         <span class="muted">Terra Santa, Sabará, MG</span>
       </div>
@@ -1025,7 +1027,7 @@ body[data-view="presentes"], body[data-view="trajes"], body[data-view="confirmar
       <p class="ev-date">Sábado, 23 de janeiro de 2027</p>
       <p class="ev-sub">Uma tarde para comemorar com quem faz parte da nossa história.</p>
       <div class="ev-cards">
-        <div class="ev-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="ideas-t">Horário</span><span class="ev-big">A partir das 15h</span><span class="ev-small">A festa não tem hora para acabar.</span></div>
+        <div class="ev-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="ideas-t">Horário</span><span class="ev-big">A partir das 16h30</span><span class="ev-small">A festa não tem hora para acabar.</span></div>
         <div class="ev-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span class="ideas-t">Local</span><span class="ev-big">Sabará, MG</span><span class="ev-small">Na casa dos pais da noiva</span></div>
       </div>
 
@@ -1048,8 +1050,11 @@ body[data-view="presentes"], body[data-view="trajes"], body[data-view="confirmar
       <p class="ev-p">Uma sugestão de hospedagem perto da comemoração.</p>
       <div class="info-card">
         <span class="label">Hospedagem sugerida</span>
-        <span class="info-title">Em breve</span>
-        <span class="muted">A gente vai colocar aqui uma sugestão de onde ficar perto da festa.</span>
+        <span class="info-title">Pousada a 700 m da festa</span>
+        <span>Diária entre R$ 320 e R$ 350, dependendo do dia. Com café da manhã.</span>
+        <span class="muted">Reserva por telefone, pelo WhatsApp ou pelo Booking.</span>
+        <a class="btn wide" href="https://wa.me/5531996406979" target="_blank" rel="noopener">Falar com a pousada no WhatsApp</a>
+        <span class="muted info-phone">+55 (31) 99640-6979</span>
       </div>
 
       <div class="part ev-faq">
@@ -1573,7 +1578,7 @@ window.SITE_CONFIG = {
     return inv;
   };
   const waDigits = (CFG.whatsapp || "").replace(/\D/g, "");
-  const CALENDAR = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Comemora%C3%A7%C3%A3o%20Helena%20%26%20Italo&dates=20270123T150000/20270123T210000&ctz=America/Sao_Paulo&location=Rua%20Jo%C3%A3o%20Batista%20Campanha%2C%2046%2C%20Terra%20Santa%2C%20Sabar%C3%A1%2C%20MG";
+  const CALENDAR = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Comemora%C3%A7%C3%A3o%20Helena%20%26%20Italo&dates=20270123T163000/20270123T233000&ctz=America/Sao_Paulo&location=Rua%20Jo%C3%A3o%20Batista%20Campanha%2C%2046%2C%20Terra%20Santa%2C%20Sabar%C3%A1%2C%20MG";
   const waText = waDigits ? `+${waDigits.slice(0, 2)} (${waDigits.slice(2, 4)}) ${waDigits.slice(4, -4)}-${waDigits.slice(-4)}` : "[número a confirmar]";
   const byLine = (inv) => inv.by ? `${inv.by} ${inv.by.includes(" e ") ? "convidaram" : "convidou"}:` : "";
 
