@@ -600,20 +600,20 @@ details p { color: var(--muted); }
 .gift-img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
 
 /* Página de presentes: mais clara que o resto do site; o escuro fica para os botões, o texto e a área VIP */
-body[data-view="presentes"], body[data-view="trajes"] {
+body[data-view="presentes"], body[data-view="trajes"], body[data-view="confirmar"] {
   margin: 0; /* a faixa da área VIP vai até as bordas; as outras páginas ficam como estavam */
   --paper: #FBF8F2; --surface: #FFFFFF; --line: #EAE0CF; --tint: #F4EEE3;
   --card: #F5EFE5; --card-in: #ECE3D4;
   --vip-bg: #3A2A1E; --vip-ink: #FBF8F2; --vip-accent: #D9B77E; --vip-soft: #C9B79F;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) body[data-view="presentes"], :root:not([data-theme="light"]) body[data-view="trajes"] {
+  :root:not([data-theme="light"]) body[data-view="presentes"], :root:not([data-theme="light"]) body[data-view="trajes"], :root:not([data-theme="light"]) body[data-view="confirmar"] {
     --paper: #1E1811; --surface: #2A2219; --line: #43372A; --tint: #251E16;
     --card: #261F17; --card-in: #312719;
     --vip-bg: #EDE3D3; --vip-ink: #2A1F16; --vip-accent: #8A5530; --vip-soft: #6F5D49;
   }
 }
-:root[data-theme="dark"] body[data-view="presentes"], :root[data-theme="dark"] body[data-view="trajes"] {
+:root[data-theme="dark"] body[data-view="presentes"], :root[data-theme="dark"] body[data-view="trajes"], :root[data-theme="dark"] body[data-view="confirmar"] {
   --paper: #1E1811; --surface: #2A2219; --line: #43372A; --tint: #251E16;
   --card: #261F17; --card-in: #312719;
   --vip-bg: #EDE3D3; --vip-ink: #2A1F16; --vip-accent: #8A5530; --vip-soft: #6F5D49;
@@ -712,7 +712,7 @@ body[data-view="presentes"], body[data-view="trajes"] {
 .looks-foot { margin: 2rem 0 0; color: var(--muted); font-size: 0.9rem; }
 
 /* Confirmar presença: o formulário primeiro */
-.rsvp-card { margin-top: 1.6rem; padding: 1.3rem 1.2rem 1.4rem; background: var(--surface); }
+.rsvp-card { margin-top: 1.6rem; padding: 1.3rem 1.2rem 1.4rem; background: var(--card, var(--surface)); border-radius: 0.9rem; }
 .rsvp-card .rsvp-search { margin-top: 1.1rem; }
 .rsvp-card .rsvp-search .btn { flex: 1 1 100%; }
 .flowers { display: flex; flex-wrap: wrap; gap: 0.15rem; margin-top: 1.1rem; }
@@ -721,7 +721,7 @@ body[data-view="presentes"], body[data-view="trajes"] {
 .fl .flower { display: block; width: 100%; height: auto; }
 .f1 { color: #E2553B; } .f2 { color: #F2B134; } .f3 { color: #2F7FB5; } .f4 { color: #C2407F; }
 .f5 { color: #3E9E5C; } .f6 { color: #F07B2E; } .f7 { color: #7A5BB0; }
-.info-card { margin-top: 0.8rem; padding: 1.3rem 1.2rem; background: var(--surface); display: grid; gap: 0.35rem; }
+.info-card { margin-top: 0.8rem; padding: 1.3rem 1.2rem; background: var(--card, var(--surface)); border-radius: 0.9rem; display: grid; gap: 0.35rem; }
 .info-title { font-family: var(--display); font-size: 1.3rem; color: var(--ink); }
 .route-options { display: grid; gap: 0.6rem; margin-top: 1rem; }
 .thanks .btn { margin-top: 0.9rem; }
