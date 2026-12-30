@@ -481,27 +481,21 @@
 
   // ---------- o que vestir: carrosséis das referências e o parecer das Havaianas ----------
   document.querySelectorAll(".looks").forEach((t) => {
-    const count = document.getElementById("count-" + t.id);
-    const fill = document.getElementById("fill-" + t.id);
     const step = () => (t.children[1] ? t.children[1].offsetLeft - t.children[0].offsetLeft : t.clientWidth);
-    const update = () => {
-      const n = t.children.length;
-      const max = t.scrollWidth - t.clientWidth;
-      const i = t.scrollLeft >= max - 2 ? n : Math.min(n, Math.round(t.scrollLeft / step()) + 1); // no fim, a última foto
-      count.textContent = String(i).padStart(2, "0") + " / " + String(n).padStart(2, "0");
-      fill.style.width = (max > 0 ? Math.max(8, 100 * (t.scrollLeft + t.clientWidth) / t.scrollWidth) : 100) + "%";
-    };
     const go = (dir) => t.scrollBy({ left: dir * step() * Math.max(1, Math.floor(t.clientWidth / step())), behavior: reduce ? "auto" : "smooth" });
-    t.addEventListener("scroll", update, { passive: true });
     t.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); go(e.key === "ArrowRight" ? 1 : -1); } });
     document.querySelectorAll(`[data-move="${t.id}"]`).forEach((b) => b.addEventListener("click", () => go(Number(b.dataset.dir))));
-    new ResizeObserver(update).observe(t);
   });
-  const hvBtn = document.getElementById("hvBtn");
-  hvBtn.addEventListener("click", () => {
-    const a = document.getElementById("hvAnswer");
-    a.hidden = !a.hidden; hvBtn.setAttribute("aria-expanded", String(!a.hidden));
-  });
+  // "E o branco?" e "Pode ir de Havaianas?": a resposta aparece ao tocar
+  const toggle = (btnId, ansId) => {
+    const btn = document.getElementById(btnId);
+    btn.addEventListener("click", () => {
+      const a = document.getElementById(ansId);
+      a.hidden = !a.hidden; btn.setAttribute("aria-expanded", String(!a.hidden));
+    });
+  };
+  toggle("brancoBtn", "brancoAnswer");
+  toggle("hvBtn", "hvAnswer");
 
   // ---------- textos que vêm da configuração ----------
   const fill = (key, html) => document.querySelectorAll(`[data-cfg="${key}"]`).forEach((el) => { el.innerHTML = html; el.classList.remove("todo"); });

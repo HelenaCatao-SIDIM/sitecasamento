@@ -675,9 +675,18 @@ body[data-view="presentes"], body[data-view="trajes"] {
 .looks-note strong { font-weight: 500; }
 .looks-note p { margin: 0; }
 .looks-flowers { margin: 0.8rem 0 0.4rem; }
-.looks-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-top: 2.6rem; }
+.looks-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-top: 2.4rem; }
+.looks + .looks-head { margin-top: 2.2rem; padding-top: 2rem; border-top: 1px solid var(--line); }
 .looks-desc { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.95rem; }
-.looks-arrows { display: flex; gap: 0.5rem; flex: none; }
+.looks-arrows { display: flex; align-items: center; gap: 0.5rem; flex: none; }
+.looks-hint { font-size: 0.82rem; color: var(--muted); }
+.looks-arrow { display: none; }
+@media (hover: hover) and (pointer: fine) { .looks-arrow { display: block; } .looks-hint { display: none; } }
+.branco { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0.2rem 1rem; margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
+.branco-q { margin: 0.25rem 0 0; font-family: var(--display); font-size: clamp(1.35rem, 5vw, 1.6rem); line-height: 1.15; }
+.branco-btn { border-color: var(--line); border-radius: 2rem; padding: 0.55rem 1.1rem; text-transform: none; letter-spacing: 0.02em; font-size: 0.85rem; color: var(--muted); }
+.branco-btn:hover { background: transparent; border-color: var(--ink); color: var(--ink); }
+.branco-a { grid-column: 1 / -1; margin: 0.4rem 0 0; font-family: var(--body); font-style: italic; font-weight: 600; font-size: clamp(1.4rem, 5.4vw, 1.7rem); line-height: 1.2; color: var(--pen); }
 .looks-arrow { width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); font-size: 1.4rem; line-height: 1; cursor: pointer; }
 .looks-arrow:hover { border-color: var(--ink); }
 .looks { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; gap: 0.7rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; scrollbar-width: none; }
@@ -685,10 +694,6 @@ body[data-view="presentes"], body[data-view="trajes"] {
 .looks li { flex: 0 0 calc((100% - 1.4rem) / 3); min-width: 0; scroll-snap-align: start; }
 .looks img { display: block; width: 100%; aspect-ratio: 3 / 4.4; object-fit: cover; object-position: 50% 22%; background: var(--tint); border-radius: 0.6rem; }
 @media (max-width: 40rem) { .looks li { flex-basis: 44%; } }
-.looks-progress { display: flex; align-items: center; gap: 0.8rem; margin-top: 0.9rem; }
-.looks-rail { flex: 1; max-width: 11rem; height: 2px; background: var(--line); overflow: hidden; }
-.looks-fill { display: block; height: 100%; width: 10%; background: var(--pen); transition: width .2s; }
-.looks-count { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .havaianas { margin-top: 3rem; padding: 1.4rem 1.2rem; background: var(--card); border-radius: 0.9rem; }
 .havaianas p { margin: 0.6rem 0 0; }
 .hv-q { font-family: var(--display); font-size: clamp(1.5rem, 5.6vw, 1.9rem); line-height: 1.15; margin-top: 0.5rem !important; }
