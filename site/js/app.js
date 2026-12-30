@@ -458,15 +458,24 @@
     if (waDigits) a.href = `https://wa.me/${waDigits}?text=${encodeURIComponent(a.dataset.wa)}`; else a.hidden = true;
   });
   const pixKey = document.getElementById("pixKey");
-  if (PIX.tipo) document.getElementById("pixType").textContent = "Chave " + PIX.tipo;
+  if (PIX.tipo) document.getElementById("pixType").textContent = "Chave Pix · " + PIX.tipo;
   if (PIX.titular) { const n = document.getElementById("pixName"); n.textContent = PIX.titular; n.classList.remove("todo"); }
   if (PIX.chave) {
     pixKey.textContent = PIX.chave; pixKey.classList.remove("todo");
   }
+  const pixStatus = document.getElementById("pixStatus");
   document.getElementById("pixCopy").addEventListener("click", (e) => {
-    const c = e.currentTarget;
-    const done = () => { c.textContent = "Copiado ✓"; setTimeout(() => (c.textContent = "Copiar chave Pix"), 2500); };
-    const fallback = () => { const r = document.createRange(); r.selectNodeContents(pixKey); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); c.textContent = "Selecionado"; };
+    const label = e.currentTarget.querySelector("span");
+    const done = () => {
+      label.textContent = "Copiado ✓"; pixStatus.textContent = "Chave copiada. É só colar no app do banco.";
+      setTimeout(() => (label.textContent = "Copiar chave Pix"), 2500);
+    };
+    // sem acesso à área de transferência: mostra a chave selecionada para copiar à mão
+    const fallback = () => {
+      pixStatus.hidden = true; pixKey.hidden = false;
+      const r = document.createRange(); r.selectNodeContents(pixKey); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      label.textContent = "Selecionada: copie acima";
+    };
     try { navigator.clipboard.writeText(pixKey.textContent.trim()).then(done, fallback); } catch { fallback(); }
   });
 

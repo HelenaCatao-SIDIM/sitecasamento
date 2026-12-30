@@ -369,8 +369,11 @@
       <span class="gift-n">02</span>
       <h2 class="gift-h">Nos ajude a montar nossa casa</h2>
       <p>Para quem prefere uma ajudinha na hora de escolher, montamos uma lista na Amazon com coisas que queremos para nossa casa.</p>
-      <p>Ao comprar pela lista, <strong>o presente é enviado diretamente para nossa casa</strong>, e você ainda pode deixar um recadinho para acompanhar a entrega.</p>
-      <a class="btn primary wide" id="listaBtn" href="#" target="_blank" rel="noopener">Ver nossa lista na Amazon</a>
+      <div class="ideas note-box">
+        <span class="note-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7z" /><path d="m4 7 8 4 8-4M12 11v10M8 5l8 4" /></svg>Da lista direto para nossa casa</span>
+        <p>Você escolhe o presente, deixa um recadinho e a entrega chega diretamente para nós.</p>
+      </div>
+      <a class="btn primary gift-cta" id="listaBtn" href="#" target="_blank" rel="noopener">Ver nossa lista na Amazon <span aria-hidden="true">↗</span></a>
     </section>
 
     <section class="gift-way" id="p-pix">
@@ -378,10 +381,16 @@
       <h2 class="gift-h">Faça o Pix se você quiser</h2>
       <p>Temos a felicidade de já ter o essencial para começar nossa vida juntos. Mas, se para você for mais prático, também deixamos essa opção.</p>
       <div class="pix-card">
-        <span class="pix-name"><span id="pixName" class="todo">[nome do titular]</span></span>
-        <span class="pix-type" id="pixType">Chave</span>
-        <span class="pix-key todo" id="pixKey">[chave Pix]</span>
-        <button class="btn wide" type="button" id="pixCopy">Copiar chave Pix</button>
+        <div class="pix-top">
+          <div>
+            <span class="pix-type" id="pixType">Chave Pix</span>
+            <span class="pix-name"><span id="pixName" class="todo">[nome do titular]</span></span>
+          </div>
+          <svg class="pix-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" /><path d="M4 7l11-3v3" /><path d="M20 12h-4a1.5 1.5 0 0 0 0 3h4" /></svg>
+        </div>
+        <p class="pix-status" id="pixStatus">Chave disponível para copiar</p>
+        <span class="pix-key todo" id="pixKey" hidden>[chave Pix]</span>
+        <button class="btn wide" type="button" id="pixCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V6a2 2 0 0 1 2-2h9" /></svg><span>Copiar chave Pix</span></button>
       </div>
     </section>
   </div>
