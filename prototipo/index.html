@@ -679,6 +679,8 @@ body[data-view="presentes"], body[data-view="trajes"] {
 .looks-page .official.lead { margin-top: 1rem; }
 .looks-note { margin: 1.6rem 0 0.6rem; padding: 1rem 1.1rem; background: var(--card); border-radius: 0.9rem; font-size: 0.98rem; }
 .looks-note strong { font-weight: 500; }
+.looks-note p { margin: 0; }
+.looks-flowers { margin: 0.8rem 0 0.4rem; }
 .looks-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-top: 2.6rem; }
 .looks-desc { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.95rem; }
 .looks-arrows { display: flex; gap: 0.5rem; flex: none; }
@@ -1044,13 +1046,15 @@ body[data-view="presentes"], body[data-view="trajes"] {
     <div class="wrap">
       <span class="label">Guia dos convidados</span>
       <h1 class="page-title">O que vestir?</h1>
-      <p class="official lead">A ideia é uma festa leve, colorida e sem grandes formalidades. Pense em um aniversário especial: escolha uma roupa bonita, confortável e que tenha a sua cara.</p>
-      <div class="looks-note"><strong>Sem dress code complicado.</strong> Estas fotos são referências, não regras. Pode usar cor, estampa, vestido curto, midi ou longo. Para eles, polo ou camisa com calça. Terno e gravata não são necessários.</div>
+      <p class="official lead">A ideia é uma festa leve, colorida e sem grandes formalidades. Escolha uma roupa bonita, confortável e que tenha a sua cara.</p>
+      <div class="looks-note"><p><strong>Sem dress code complicado.</strong> Estas fotos são referências, não regras. Venha com cores e estampas.</p>
+        <div class="flowers looks-flowers" aria-hidden="true"><span class="fl f1"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--card)"/></svg></span><span class="fl f2"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--card)"/></svg></span><span class="fl f3"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--card)"/></svg></span><span class="fl f4"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--card)"/></svg></span><span class="fl f5"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--card)"/></svg></span><span class="fl f6"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--card)"/></svg></span><span class="fl f7"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="4"/><circle cx="18.2" cy="10" r="4"/><circle cx="15.8" cy="17.3" r="4"/><circle cx="8.2" cy="17.3" r="4"/><circle cx="5.8" cy="10" r="4"/></g><circle cx="12" cy="12" r="3" fill="var(--card)"/></svg></span></div>
+      </div>
 
       <div class="looks-head">
         <div>
           <h2 class="gift-h">Para elas</h2>
-          <p class="looks-desc">Deslize para o lado e escolha sua inspiração.</p>
+          <p class="looks-desc">Pode ser curto, midi ou longo.</p>
         </div>
         <div class="looks-arrows">
           <button class="looks-arrow" type="button" data-move="looks-elas" data-dir="-1" aria-label="Fotos anteriores">‹</button>
@@ -1063,7 +1067,7 @@ body[data-view="presentes"], body[data-view="trajes"] {
       <div class="looks-head">
         <div>
           <h2 class="gift-h">Para eles</h2>
-          <p class="looks-desc">Casual arrumado. Sem terno, sem gravata.</p>
+          <p class="looks-desc">Polo ou camisa com calça. Sem terno, sem gravata.</p>
         </div>
         <div class="looks-arrows">
           <button class="looks-arrow" type="button" data-move="looks-eles" data-dir="-1" aria-label="Fotos anteriores">‹</button>

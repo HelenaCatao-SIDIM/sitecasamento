@@ -673,6 +673,8 @@ body[data-view="presentes"], body[data-view="trajes"] {
 .looks-page .official.lead { margin-top: 1rem; }
 .looks-note { margin: 1.6rem 0 0.6rem; padding: 1rem 1.1rem; background: var(--card); border-radius: 0.9rem; font-size: 0.98rem; }
 .looks-note strong { font-weight: 500; }
+.looks-note p { margin: 0; }
+.looks-flowers { margin: 0.8rem 0 0.4rem; }
 .looks-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-top: 2.6rem; }
 .looks-desc { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.95rem; }
 .looks-arrows { display: flex; gap: 0.5rem; flex: none; }
