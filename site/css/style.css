@@ -700,8 +700,7 @@ body[data-view="presentes"], body[data-view="trajes"] {
 .havaianas .btn { margin-top: 1.1rem; }
 .hv-answer { margin-top: 1.1rem; padding: 1rem 1.1rem; background: var(--surface); border-radius: 0.6rem; }
 .hv-answer p:first-child { margin-top: 0; }
-.hv-a { font-family: var(--display); font-size: 1.5rem; line-height: 1.2; }
-.hv-fine { font-family: var(--body); font-style: italic; color: var(--muted); font-size: 0.95rem; }
+.hv-a { font-family: var(--sans); font-weight: 500; font-size: 1.35rem; line-height: 1.25; }
 .looks-foot { margin: 2rem 0 0; color: var(--muted); font-size: 0.9rem; }
 
 /* Confirmar presença: o formulário primeiro */
